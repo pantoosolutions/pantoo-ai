@@ -1,6 +1,7 @@
 {
   "name": "pantoo-ai",
   "owner": { "name": "Pantoo Solutions" },
+  "description": "The pantoo kit: spec-driven project workflow skills and agents for Claude Code.",
   "plugins": [
     {
       "name": "pantoo",

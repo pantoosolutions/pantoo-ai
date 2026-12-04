@@ -153,7 +153,7 @@ test('a local marketplace is passed to claude as an absolute path', () => {
   assert.equal(fs.realpathSync(run.calls[0][3]), fs.realpathSync(dir));
 });
 
-test('taste needs Node 22 and a browser, but only a copy with a page checker', () => {
+test('taste needs a browser, but only a copy with a page checker', () => {
   const root = tmp();
   const scripts = path.join(root, 'design-taste-frontend', 'scripts');
   fs.mkdirSync(scripts, { recursive: true });
@@ -161,11 +161,10 @@ test('taste needs Node 22 and a browser, but only a copy with a page checker', (
   fs.writeFileSync(path.join(scripts, 'gate.mjs'), '');
   const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const ok = tasteChecks([tmp(), root], system({ exists: (f) => f === chrome }));
-  assert.deepEqual(ok.map((c) => [c.level, c.note]), [['ok', ''], ['ok', chrome]]);
-  const bad = tasteChecks([root], system({ nodeVersion: '20.19.0' }));
-  assert.deepEqual(bad.map((c) => c.level), ['warn', 'warn']);
-  assert.match(bad[0].note, /this is 20\.19\.0.*22 or newer/);
-  assert.match(bad[1].note, /CHROME_PATH/);
+  assert.deepEqual(ok.map((c) => [c.level, c.note]), [['ok', chrome]]);
+  const bad = tasteChecks([root], system());
+  assert.deepEqual(bad.map((c) => c.level), ['warn']);
+  assert.match(bad[0].note, /CHROME_PATH/);
   // doctor looks in the project's skills too.
   const dir = tmp();
   fs.mkdirSync(path.join(dir, '.claude'));

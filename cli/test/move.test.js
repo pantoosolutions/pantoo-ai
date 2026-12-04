@@ -491,8 +491,8 @@ test('a project-scope settings backup never shows up in git, even under an odd f
 test('export leaves out files that may hold a secret, and says which', () => {
   const f = fixture();
   put(path.join(f.a, '.pantoo.json'), JSON.stringify({ layout: 2, name: 'demo', secrets: [{ name: 'bad/name', file: 'context/token.json' }, { name: 'folder', file: 'context/keys' }] }));
-  const secret = ['context/.env', 'context/.env.local', 'context/old/.env/prod.txt', '.impeccable/server.pem', '.impeccable/Private.KEY', '.impeccable/account/ab/credentials.json', 'context/token.json', 'context/token.json.bak-2026', 'context/keys/a.txt'];
-  const fine = ['context/environment.md', 'context/token.json.md', 'context/keys-notes.md'];
+  const secret = ['context/.env', 'context/.env.local', 'context/old/.env/prod.txt', '.impeccable/server.pem', '.impeccable/Private.KEY', '.impeccable/account/ab/credentials.json', 'context/token.json', 'context/token.json.bak-2026', 'context/keys/a.txt', 'context/id_ed25519', 'context/release.P12', 'context/app.keystore', 'context/.npmrc', 'context/gcp-service-account.json'];
+  const fine = ['context/environment.md', 'context/token.json.md', 'context/keys-notes.md', 'context/id_ed25519.pub', 'context/npmrc-notes.md'];
   for (const rel of [...secret, ...fine]) put(path.join(f.a, rel), 'x\n');
   appendExclude(f.a, secret.concat(fine).map((s) => `/${s}`).join('\n'));
   const r = exp(f);

@@ -18,6 +18,8 @@ up any project.
 
 - **The `claude` CLI in a terminal**, version 2.1.177 or later, signed in. The kit installs the plugin
   by running `claude plugin`, and the VS Code extension alone doesn't put `claude` in your terminal.
+  Once it's installed, `/plugins` in the VS Code panel opens **Manage plugins**, where you can see,
+  turn off or update `pantoo`; `/plugin install …` lines only work in a terminal session.
   [Install Claude Code](https://code.claude.com/docs/en/setup) and check with `claude --version`
 - [Node.js](https://nodejs.org/en/download) 22.20.0 or later, and git
 - Windows: [Git for Windows](https://git-scm.com/downloads/win) (Claude Code uses its Git Bash)
@@ -147,8 +149,9 @@ npx pantoo-ai move import <folder>
 It asks before adding a permission rule or replacing a file that differs from yours, and it adds no
 rule to a `.claude/settings.local.json` that git tracks.
 
-`export` leaves out the files `.pantoo.json` lists under `secrets`, and any `.env*`, `*.pem`, `*.key`
-or `credentials.json`, and prints what it left. It doesn't read what's inside the other files, so a
+`export` leaves out the files `.pantoo.json` lists under `secrets`, and any `.env*`, private key or
+keystore (`*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.p8`, `*.jks`, `*.keystore`, `*.ppk`, `id_rsa` and
+kin), `.npmrc`, `.netrc`, `.pypirc`, `credentials.json` or service-account JSON, and prints what it left. It doesn't read what's inside the other files, so a
 key typed into a note travels with it.
 
 ## Commands

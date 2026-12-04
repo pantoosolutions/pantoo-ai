@@ -24,7 +24,7 @@ const NOT_CARRIED = [/^\.impeccable\/bin\//i, /^\.impeccable\/live\//i, /^\.impe
 const OS_JUNK = /(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini|\._[^/]*)$/i;
 // Names that usually hold a key. impeccable keeps its sign-in in ~/.impeccable; credentials.json
 // is here for an IMPECCABLE_HOME pointed into the project. A backup counts as its original.
-const SECRET_NAME = /(^|\/)(\.env[^/]*(\/|$)|[^/]*\.(pem|key)$|credentials\.json$)/i;
+const SECRET_NAME = /(^|\/)(\.env[^/]*(\/|$)|[^/]*\.(pem|key|p12|pfx|p8|jks|keystore|ppk)$|credentials\.json$|id_(rsa|dsa|ecdsa|ed25519)$|\.(npmrc|netrc|pypirc)$|[^/]*service[-_]?account[^/]*\.json$)/i;
 export const maySecret = (rel, declared = []) => {
   const name = rel.replace(/\.bak-[^/]*$/, '').toLowerCase();
   return SECRET_NAME.test(name) || declared.some((d) => name === d.toLowerCase() || name.startsWith(`${d.toLowerCase()}/`));

@@ -38,14 +38,12 @@ export function pythonUsers(roots) {
   return ['ui-ux-pro-max', ...COMPANIONS].filter((s) => roots.some((r) => fs.existsSync(path.join(r, s))));
 }
 
-// taste's page checker needs Node 22 and a Chromium browser. Only a copy that ships the checker
-// needs them, so an older, held one doesn't.
+// taste's page checker needs a Chromium browser (and Node 22, which the CLI's own floor already
+// guarantees). Only a copy that ships the checker needs it, so an older, held one doesn't.
 export function tasteChecks(roots, sys = realSystem()) {
   if (!roots.some((r) => fs.existsSync(path.join(r, TOOLS.taste.skills[0], 'scripts', 'gate.mjs')))) return [];
-  const node = Number(sys.nodeVersion.split('.')[0]) >= 22;
   const browser = findBrowser(sys);
   return [
-    { level: node ? 'ok' : 'warn', what: 'Node 22 for taste', note: node ? '' : `this is ${sys.nodeVersion}; taste's page checker needs Node 22 or newer` },
     { level: browser ? 'ok' : 'warn', what: 'browser for taste', note: browser ?? 'no Chrome, Edge or Chromium found; install one, or set CHROME_PATH' },
   ];
 }
