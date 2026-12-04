@@ -91,14 +91,14 @@ function render(rel, choices) {
   }
   if (rel === 'AGENTS.md' && choices.existing) {
     text = text.replace(
-      '| `context/specs/`',
-      '| `context/known-issues.md` | Debt and deviations; read before copying a pattern |\n| `context/specs/`',
+      '| `context/specs/NNN-slug/`',
+      '| `context/known-issues.md` | Debt and deviations; read before copying a pattern |\n| `context/specs/NNN-slug/`',
     );
   }
   if ((rel === 'AGENTS.md' || rel === 'CLAUDE.local.md') && choices.kind === 'automation') {
     text = text.replace(
-      '| `context/specs/`',
-      '| `context/automations.md` | Each workflow and agent: steps, tools, approvals, tests |\n| `context/specs/`',
+      '| `context/specs/NNN-slug/`',
+      '| `context/automations.md` | Each workflow and agent: steps, tools, approvals, tests |\n| `context/specs/NNN-slug/`',
     );
   }
   return text;

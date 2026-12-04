@@ -2,30 +2,25 @@
 
 {{ONE_LINE_DESCRIPTION}}
 
-## Commands
-
-- Dev: `{{DEV_COMMAND}}`
-- Build / typecheck: `{{BUILD_COMMAND}}`
-- Test: `{{TEST_COMMAND}}`
-
-## Hard rules
-
-- {{HARD_RULE}}
-- Scope is the current slice. Note adjacent problems; don't fix them unprompted.
-- Check `context/security.md` when a task hits one of its triggers (keys, auth, database, endpoints,
-  user input, uploads, logging, hosting, dependencies).
+**Read `context/constitution.md` first.** It holds the commands, the boundaries (Always, Ask
+first, Never) and the testing and git rules every change follows. While its status is `Draft`, no
+plan gets approved.
 
 ## Where things are
 
-Read `context/roadmap.md` first, then whatever the task touches.
+After the constitution, read `context/roadmap.md` → Status, then whatever the task touches.
 
 | File | Holds |
 | ---- | ----- |
+| `context/constitution.md` | Stack, structure, commands, boundaries, testing, git, inherited team rules |
 | `context/overview.md` | What this is, for whom, scope in and out |
-| `context/architecture.md` | Stack, structure, data model, invariants |
-| `context/standards.md` | Code conventions, testing |
+| `context/architecture.md` | Data flows, data model, key patterns, invariants |
+| `context/standards.md` | Code conventions with examples, env vars, approved dependencies |
 | `context/security.md` | The security rules and when each applies |
 | `context/libraries.md` | How this project uses each library |
 | `context/roadmap.md` | Slices, depth tier, status, decisions |
-| `context/specs/` | One spec per load-bearing decision |
+| `context/specs/NNN-slug/` | One folder per feature: `spec.md` (what, why), `plan.md` (how), `tasks.md` (tasks, logs) |
+| `context/specs/_template/` | The files a new feature folder starts from |
 | `context/reviews/` | Verify and review reports |
+
+A `context/specs/NNN-name.md` file is an older single-file spec: read it, don't write new ones.

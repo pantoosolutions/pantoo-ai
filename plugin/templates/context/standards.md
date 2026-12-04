@@ -1,28 +1,9 @@
 # Code Standards
 
-> 🧭 GUIDANCE: Filled during intake Phase 4. Implementation rules the build agent must follow
-> in every session to prevent pattern drift. Anchor every rule to the stack chosen in
-> architecture.md. Replace every `{{...}}`, delete every `> 🧭 GUIDANCE:` line.
-
----
-
-## Engineering Mindset
-
-> 🧭 GUIDANCE: The posture the agent takes on this project. The defaults below are sound for
-> most projects — keep, edit, or extend them with the developer.
-
-The build agent operates as a senior engineer:
-
-- **Think before implementing** — understand what and why before writing code.
-- **Read context files first** — verify against architecture.md and overview.md;
-  never assume.
-- **Scope is sacred** — build only what the current feature requires. Never exceed scope, even
-  when it seems helpful.
-- **Every feature must be testable** — if it can't be verified right after building, it isn't
-  done.
-- **Clean over clever** — simple, readable code beats clever abstractions.
-- **One thing at a time** — finish one feature fully before starting the next.
-- {{PROJECT_SPECIFIC_MINDSET_RULE}}
+> 🧭 GUIDANCE: Filled during intake Phase 4. How code is written here, with examples, so
+> every session writes it the same way. The rules themselves (stack, boundaries, testing, error
+> format) are in constitution.md; don't repeat them. Replace every `{{...}}`, delete every
+> `> 🧭 GUIDANCE:` line.
 
 ---
 
@@ -67,8 +48,8 @@ The build agent operates as a senior engineer:
 
 ## Error Handling
 
-> 🧭 GUIDANCE: How errors are caught, logged, and surfaced. The rule for user-facing vs
-> internal errors.
+> 🧭 GUIDANCE: How errors are caught, logged and surfaced, with an example. The format users
+> see is in constitution.md → Errors and API format.
 
 - {{ERROR_RULE}}
 - {{ERROR_RULE}}
@@ -120,16 +101,6 @@ The build agent operates as a senior engineer:
 
 ---
 
-## Code Stands on Its Own
-
-> 🧭 GUIDANCE: Keep as written. The code may ship without `context/`.
-
-- No code, test or build script reads `context/`. A value the code needs lives in the code or its
-  config.
-- Comments don't cite spec paths (`context/specs/…`). They state the reason itself.
-
----
-
 ## Automations
 
 > 🧭 GUIDANCE: Automation projects only (agents, AI assistants, workflow automation); delete this
@@ -148,14 +119,12 @@ The build agent operates as a senior engineer:
 
 ---
 
-## Testing
+## Test Conventions
 
-> 🧭 GUIDANCE: Read by `write-tests` and `verify-feature`. If the stack has no tests yet, record
-> the choice anyway (or `{{TBD}}`); `write-tests` asks and fills it when it first runs.
+> 🧭 GUIDANCE: How tests are written here, with an example: naming, fixtures, what gets mocked.
+> The framework, command and what must have a test are in constitution.md → Testing.
 
-- Unit / integration: {{FRAMEWORK}}, files at {{PATH_PATTERN}}, run with `{{COMMAND}}`
-- End to end: {{e.g. Playwright, e2e/*.spec.ts, `npm run e2e`}}
-- What must have a test: {{e.g. every server action, every money or permission path}}
+- {{TEST_CONVENTION}}
 
 ---
 
@@ -170,8 +139,8 @@ The build agent operates as a senior engineer:
 
 ## Dependencies
 
-> 🧭 GUIDANCE: The bar for adding a dependency, and the approved list. Keep this list current —
-> nothing gets installed without being added here first.
+> 🧭 GUIDANCE: The bar for adding a dependency, and the approved list. Adding one is Ask first
+> (constitution.md); once approved, it gets a line here.
 
 Before adding any dependency, check: does the framework already provide it? Is there a simpler
 native solution? Is it worth the maintenance cost?
@@ -179,5 +148,3 @@ native solution? Is it worth the maintenance cost?
 Approved dependencies:
 
 - {{DEPENDENCY}} — {{WHY}}
-
-Do not install anything not on this list without adding it here first.

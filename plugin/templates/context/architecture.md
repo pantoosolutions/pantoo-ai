@@ -1,26 +1,9 @@
 # Architecture
 
-> 🧭 GUIDANCE: Filled during intake Phase 3. This file decides the stack and the hard rules.
-> Replace every `{{...}}`, delete every `> 🧭 GUIDANCE:` line. No stack is assumed — every
-> choice here comes from the intake conversation.
-
-## Stack
-
-> 🧭 GUIDANCE: One row per layer the project actually uses. Add or remove rows to fit. For
-> each, the "why" should be a real reason, not a default.
-
-| Layer | Tool | Purpose |
-| ----- | ---- | ------- |
-| Platform / shape | {{web / api / cli / mobile / desktop / extension}} | {{WHY}} |
-| Language | {{LANGUAGE}} | {{WHY}} |
-| Framework | {{FRAMEWORK}} | {{WHY}} |
-| Backend / data | {{BACKEND}} | {{WHY}} |
-| Auth | {{AUTH}} | {{WHY}} |
-| Storage | {{STORAGE}} | {{WHY}} |
-| Styling / UI | {{UI_SYSTEM}} | {{WHY}} |
-| {{OTHER_SERVICE}} | {{TOOL}} | {{WHY}} |
-
----
+> 🧭 GUIDANCE: Filled during intake Phase 3. How the system fits together: the full folder
+> tree, data flows, data model, patterns and invariants. The stack, the top-level folders and
+> what each owns are in constitution.md; don't repeat them. Replace every `{{...}}`, delete
+> every `> 🧭 GUIDANCE:` line.
 
 ## Folder Structure
 
@@ -31,17 +14,6 @@
 ```
 {{PROJECT_ROOT_TREE}}
 ```
-
----
-
-## System Boundaries
-
-> 🧭 GUIDANCE: One row per top-level folder/module: what it owns and what it must never do.
-> These feed the invariants at the bottom.
-
-| Folder | Owns |
-| ------ | ---- |
-| {{FOLDER}} | {{WHAT_IT_OWNS_AND_FORBIDS}} |
 
 ---
 
@@ -117,8 +89,8 @@
 ## Invariants
 
 > 🧭 GUIDANCE: The highest-leverage part of this file. Flat, checkable rules the build agent
-> must never violate, derived from the boundaries and data model. Each one should be a single
-> unambiguous sentence. Ask the developer: "what would scare you if it silently broke?"
+> must never violate, derived from the constitution's Structure and the data model. Each one
+> a single unambiguous sentence. Ask the developer: "what would scare you if it silently broke?"
 
 - {{INVARIANT}}
 - {{INVARIANT}}

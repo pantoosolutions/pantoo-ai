@@ -15,20 +15,22 @@ const base = { name: 'demo', kind: 'web-app', ui: true, existing: false, multiSu
 test('new project: spine, UI files, settings, gitignore', () => {
   const dir = tmp();
   scaffold(dir, base);
-  for (const rel of ['AGENTS.md', 'CLAUDE.md', 'context/roadmap.md', 'context/ui/tokens.md', 'context/specs/.gitkeep']) {
+  for (const rel of ['AGENTS.md', 'CLAUDE.md', 'context/roadmap.md', 'context/ui/tokens.md', 'context/constitution.md',
+    'context/specs/_template/spec.md', 'context/specs/_template/plan.md', 'context/specs/_template/tasks.md']) {
     assert.ok(fs.existsSync(path.join(dir, rel)), rel);
   }
   assert.ok(!fs.existsSync(path.join(dir, 'context/known-issues.md')));
   assert.ok(!fs.existsSync(path.join(dir, 'context/contracts.md')));
   assert.ok(!fs.existsSync(path.join(dir, 'CLAUDE.local.md')));
   assert.match(read(dir, 'AGENTS.md'), /^# demo/);
+  assert.match(read(dir, 'context/constitution.md'), /^# Constitution: demo\n\nStatus: Draft$/m);
   assert.match(read(dir, 'CLAUDE.md'), /## Design/);
   assert.doesNotMatch(read(dir, 'CLAUDE.md'), /UI projects only/);
   assert.equal(JSON.parse(read(dir, '.claude/settings.json')).enabledPlugins['pantoo@pantoo-ai'], true);
   assert.match(read(dir, '.gitignore'), /^context\/session\.md$/m);
   assert.match(read(dir, '.gitignore'), /^\.taste-skill\/$/m);
   assert.match(read(dir, '.gitignore'), /^\.env\*\n!\.env\.example$/m);
-  assert.equal(JSON.parse(read(dir, '.pantoo.json')).layout, 2);
+  assert.equal(JSON.parse(read(dir, '.pantoo.json')).layout, 3);
   assert.match(read(dir, '.gitattributes'), /^\* text=auto eol=lf$/m);
   assert.match(read(dir, '.gitattributes'), /^\*\.png binary$/m);
 });
@@ -221,7 +223,7 @@ test('automation: automations.md and its AGENTS row, no UI files or companions',
   const dir = tmp();
   scaffold(dir, { ...base, kind: 'automation', ui: false });
   assert.match(read(dir, 'context/automations.md'), /## \{\{NAME\}\}[\s\S]*### Tools and credentials[\s\S]*### Tests/);
-  assert.match(read(dir, 'AGENTS.md'), /\| `context\/automations\.md` \|[^\n]*\n\| `context\/specs\/`/);
+  assert.match(read(dir, 'AGENTS.md'), /\| `context\/automations\.md` \|[^\n]*\n\| `context\/specs\/NNN-slug\/`/);
   assert.ok(!fs.existsSync(path.join(dir, 'context/ui')));
   assert.ok(!fs.existsSync(path.join(dir, 'context/copy.md')));
   assert.doesNotMatch(read(dir, 'CLAUDE.md'), /## Design/);

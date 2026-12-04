@@ -12,7 +12,8 @@ Routing follows the global model-and-token-strategy rule. Specific to this proje
 
 - High-risk areas (design on Opus · high, build on Sonnet · high, `deep-reviewer` before
   release): {{AUTH_PAYMENTS_DATA_PATHS}}.
-- Hand work between sessions through files: "read context/specs/NNN-name.md and build it".
+- Hand work between sessions through files: "read context/specs/NNN-slug/tasks.md and build
+  the next task".
 
 ## Exceptions to global rules
 
