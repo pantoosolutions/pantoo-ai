@@ -31,7 +31,8 @@ unsure, it's a secret. Do a last pass over the text for this before writing.
 # Session: <task or slice name>
 
 Saved: <YYYY-MM-DD HH:MM> · branch `<branch>` at `<short sha>` (omit if not a git repo)
-Spec or plan: <path, if any>
+Feature: context/specs/NNN-slug/ · task T<n> · gate <last passed, G0–G4>
+(work outside a feature: `Plan: <path, if any>` instead)
 
 ## Done
 <files created or changed, precisely: "app/(auth)/login/page.tsx, middleware.ts: Google and
@@ -71,7 +72,9 @@ File: context/session.md
 1. Read `context/session.md`. Missing: also check a root `memory.md` (the old `remember`
    format; read it the same way, and suggest `/pantoo:start-project` to migrate it). Neither: say
    there's no saved session, and point at `context/roadmap.md` → Status instead. Stop.
-2. Read `context/roadmap.md` → Status, and the spec or plan the session names.
+2. Read `context/roadmap.md` → Status. A feature folder named → its `tasks.md` header (`Done`,
+   `Now`) and the newest Task log and Rejection log lines; they win over the saved state. Else the
+   plan or older spec the session names.
 3. Check staleness: compare the saved branch and sha with `git branch --show-current` and
    `git log --oneline <sha>..HEAD`. Different branch, or new commits: list them, because the
    saved state may be out of date.
