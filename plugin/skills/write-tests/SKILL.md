@@ -32,8 +32,8 @@ The constitution's Testing names the runner, path pattern and command: use them,
   for JS/TS, pytest for Python, `testing` for Go); amend Testing as `write-constitution` step 4
   does. "No runner", by choice → G4 can't pass: ask to add one by amendment (recommended) or to
   waive G4 for this feature, with the reason in the report.
-- A tool that isn't installed is a dependency: ask before installing, then add it to the
-  constitution's Stack. Declined → write the tests anyway and report the install command.
+- A tool that isn't installed is a dependency: ask, install, add it to `standards.md` →
+  Dependencies (a major one: Stack too, amended as above). Declined → write tests, report the command.
 
 ## 3. Coverage
 
@@ -84,7 +84,7 @@ place or commit mid-step; a run cut off → restore first.
 - The test is wrong (import, selector, setup) → fix it; after two tries, list it as failing.
 - The code breaks the spec → never touch the code or weaken the test. Reject the task that owns
   the code: a Rejection log line quoting the AC or BR and naming the test, the task back to
-  `doing`, `Now` in the header. G4 fails.
+  `doing`, `Done` and `Now` in the header, a `done` roadmap row back to `doing`. G4 fails.
 
 ## 7. Gate G4
 
@@ -95,8 +95,8 @@ added to the plan; what's owed to `verify-feature`, spec questions, possible dri
 Fitted or Weak verdict, no survivor, no bug), **FAIL**, or **WAIVED** with the reason.
 
 Show the summary and ask: accept G4 (recommended on PASS), or hold. Accepted → a Task log line
-in `tasks.md`: `YYYY-MM-DD · G4 passed · <report file>`. Offer a commit of the test files and
-`plan.md` (`test(NNN): …`, no AI attribution); never commit unasked.
+in `tasks.md`: `YYYY-MM-DD · G4 <passed|waived> · <report file>`. Offer a commit of the tests and
+`plan.md` (`test(NNN): …`, no AI attribution), its sha added to that line; never commit unasked.
 
 ## No spec
 
@@ -114,7 +114,7 @@ User-facing text changed, `context/copy.md` exists and there's no copy check →
 
 ```
 G4 for feature NNN <name>: <PASS | FAIL | WAIVED>, <n> spec items, <t> tests (<w> written, <s> strengthened), <b> breaks caught.
-Next: /clear, then <PASS: /pantoo:verify-feature NNN | bug: /pantoo:build-feature NNN | spec question: /pantoo:write-spec NNN | install: <command>>.
+Next: /clear, then <PASS or WAIVED: /pantoo:verify-feature NNN | bug: /pantoo:build-feature NNN | spec question: /pantoo:write-spec NNN | install: <command>>.
 Heads-up: <only if real: bugs as path:line and the failed expectation; owed to verify-feature; survivors; possible drift>
 Files: context/reviews/<file>, <test files>
 ```

@@ -31,7 +31,9 @@ Files: `{{path}}`, `{{path}}`
 
 ## Task log
 
-_Newest first: `YYYY-MM-DD · T1 accepted · <commit sha> · <deviation from the plan, or none>`._
+_Newest first: `YYYY-MM-DD · T1 accepted · <commit sha> · <deviation from the plan, or none>`.
+Fixes and gates add lines here too (`fix`, `G4`, `verify`, `drift check`, `review`, `pr written`);
+a gate's pass counts only above the last `accepted` or `fix` line._
 
 ## Rejection log
 

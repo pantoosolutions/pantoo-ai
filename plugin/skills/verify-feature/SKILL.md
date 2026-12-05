@@ -95,7 +95,8 @@ With a feature folder:
 
 - PASS or FAIL → a Task log line in `tasks.md`: `YYYY-MM-DD · verify <PASS|FAIL> · <report file>`.
 - Missing → `build-feature` only builds open tasks: set the task that covers the item back to
-  `doing`, with a Rejection log line quoting it, and `Now` in the header. No task covers it →
+  `doing`, with a Rejection log line quoting it, `Done` and `Now` in the header, and a `done`
+  roadmap row back to `doing`. No task covers it →
   `/pantoo:plan-feature NNN` first.
 
 PASS, and verify is the tier's last step (Alpha) → offer to mark the slice `done` and move **Now**
@@ -104,7 +105,7 @@ and **Next**. At Beta and GA the tier's next step follows: `check-drift`, then f
 
 ```
 Verify feature NNN: <PASS, N of N rows met | FAIL, M of N failed | BLOCKED: what's needed>.
-Next: <PASS below Beta: mark done | PASS at Beta or GA: /clear, then /pantoo:check-drift NNN | FAIL: /pantoo:diagnose-problem <first failure> | missing: /pantoo:build-feature NNN, or /pantoo:plan-feature NNN when no task covers it>.
+Next: <PASS below Beta: mark done | PASS at Beta or GA: /clear, then /pantoo:check-drift NNN | FAIL: /pantoo:diagnose-problem NNN <first failure> | missing: /pantoo:build-feature NNN, or /pantoo:plan-feature NNN when no task covers it>.
 Heads-up: <only if real>
 File: context/reviews/<file>
 ```

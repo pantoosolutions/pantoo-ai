@@ -133,7 +133,7 @@ Generated <YYYY-MM-DD> at `<short sha>` · tier <tier> · constitution v<N> (`Lo
 | G3 tasks accepted | <n of N> | <first to last> | tasks.md → Task log |
 | G4 tests | <PASS, WAIVED with the reason, FAIL or not run> | | <report> |
 | Verify | | | <report> |
-| Drift check | <none, or n findings, m open> | | tasks.md → Drift log |
+| Drift check | <passed, or m open of n findings> | | tasks.md → Task log, Drift log |
 | Review | <verdict, reviewer model> | | <report> |
 
 ## Decisions

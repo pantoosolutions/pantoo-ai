@@ -33,10 +33,10 @@ added again, so a second run on the same change makes no edits.
 | `context/architecture.md` | The routes, modules or tables it lists, when the diff adds or removes one |
 | `.pantoo.json` | A new secret the change reads → an entry in `secrets` (`name`, and `env` or `file`), by name only, never a value |
 
-The tier's chain after `build-feature` (the slice's `[tier]`, else the roadmap's): Prototype,
-every task `accepted`. Alpha adds a `verify PASS` line in `tasks.md` → Task log. Beta adds a
-`G4 passed` line (or a waived G4 report) before it and a drift check after, with no `open`
-finding. GA adds a `review-change` report with no open blocker and the `write-docs` PR text.
+The tier's chain after `build-feature` (the slice's `[tier]`, else the roadmap's): every task
+`accepted`, then these `tasks.md` → Task log lines, each above (newer than) the last `accepted`
+or `fix` line. Prototype: none. Alpha: `verify PASS`. Beta: `G4 passed` or `waived`,
+`verify PASS`, `drift check passed`. GA: Beta's, `review passed` and `pr written`.
 
 Flag, don't edit:
 

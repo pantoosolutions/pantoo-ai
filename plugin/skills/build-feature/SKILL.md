@@ -24,7 +24,9 @@ Gates: the constitution says `Locked` (G0); `plan.md` and `tasks.md` say `Approv
 ## 2. Pick the task
 
 A task in `review` → go straight to G3 (step 5): it's waiting for a decision. Else the first
-`doing`, else the first `todo` whose dependencies are all `accepted`. Say where you are: "T4 of 9,
+`doing`, else the first `todo` whose dependencies are all `accepted`. A `doing` task with a
+Rejection log line newer than its last `accepted` line was sent back (G3, tests, verify, drift or
+review): the fix that line asks for is the work, starting with a test that fails on it. Say where you are: "T4 of 9,
 phase 2: the rating endpoint". Never redo an accepted task.
 
 Read for it: the constitution; the task; the ACs and BRs it covers and the test-plan rows it names;
@@ -73,7 +75,7 @@ reason. **Prototype:** build every task in the phase first, then one report and 
 
 - **ACCEPT:** tick its checks; status `accepted`; commit it as the constitution's Git section
   says, naming the task (`T4`), with no AI attribution: the ACCEPT is the yes to commit. Add the
-  Task log line with the short sha and deviations; update `Done` and `Now` in the header.
+  Task log line with the short sha and deviations; recount `Done` (accepted tasks) and set `Now`.
 - **REJECT:** add the Rejection log line, quoting the spec, plan or constitution line broken and
   the fix asked for; status `doing`; fix it and audit again. The reason is the spec → step 3's
   spec rule. The same task rejected twice → offer `/pantoo:diagnose-problem` or a re-plan.
@@ -94,7 +96,7 @@ All tasks accepted:
 
 ```
 Built feature NNN <name>: <n> tasks accepted, <what works now in one line>.
-Next: /clear, then <Prototype: /pantoo:build-feature <next> | Alpha: /pantoo:verify-feature NNN | Beta or GA: /pantoo:write-tests NNN>.
+Next: /clear, then <Prototype: /pantoo:plan-roadmap | Alpha: /pantoo:verify-feature NNN | Beta or GA: /pantoo:write-tests NNN>.
 Heads-up: <only if real: a failing check, a rejected task, a spec update pending>
 Files: context/specs/NNN-slug/tasks.md, context/roadmap.md
 ```

@@ -83,7 +83,7 @@ diff.
 ## 4. Report
 
 The reviewer can't write files, so you write its findings to
-`context/reviews/<YYYY-MM-DD>-<NNN, NN or branch>-review.md`, most severe first, under one header
+`context/reviews/<YYYY-MM-DD>-<NNN with a feature folder, else NN, else branch>-review.md`, most severe first, under one header
 line: verdict, reviewer model, `base..head`, spec folder (or file), constitution version.
 Proofread findings rank with the rest, tagged Copy. The reviewer failed or returned nothing → say
 so and offer to re-run; never write an empty or invented review.
@@ -91,14 +91,17 @@ so and offer to re-run; never write an empty or invented review.
 Then stop and fix nothing until the developer picks what to fix. A finding they call intentional is
 marked `accepted` in the report, and goes into `known-issues.md` if it's a lasting deviation.
 In a feature folder, a picked fix whose task is already `accepted` → that task back to `doing`,
-with a Rejection log line quoting the spec, plan or constitution line it broke, and `Now` in the
-header; no task covers it → `/pantoo:plan-feature NNN` first.
+with a Rejection log line quoting the spec, plan or constitution line it broke, `Done` and `Now`
+in the header, and a `done` roadmap row back to `doing`; no task covers it →
+`/pantoo:plan-feature NNN` first. Once picked, add a Task log line:
+`YYYY-MM-DD · review <passed|held> · <report file>`, passed only with no open blocker and no
+picked fix.
 After a release pass, offer to update the `security.md` Project mapping rows the reviewer settled
 with evidence (How, Where, Status); write them once the developer agrees.
 
 ```
 Review <feature NNN | slice NN | branch>: <verdict>, <B> blockers, <H> high (reviewed by <model>).
-Next: <blockers: /pantoo:build-feature NNN, /pantoo:plan-feature NNN when no task covers it, or /pantoo:diagnose-problem | GA: /pantoo:write-docs pr | mark the slice done>.
+Next: <a blocker or a picked fix: /pantoo:build-feature NNN, /pantoo:plan-feature NNN when no task covers it, or /pantoo:diagnose-problem | an earlier step of the tier's chain with no pass since the last `accepted` or `fix` line: its command | GA: /pantoo:write-docs pr | mark the slice done>.
 Heads-up: <each blocker as path:line and one line>
 File: context/reviews/<file>
 ```

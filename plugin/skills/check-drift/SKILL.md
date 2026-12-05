@@ -26,7 +26,8 @@ the same area.
 
 - **The feature's commits:** the shas in the Task log, and every other commit since the first one
   that touches the plan's Files (`git log --format='%h %s' <first sha>^..HEAD -- <files>`). A
-  commit no Task log line names is a candidate: a hotfix, another agent, a change outside the loop.
+  commit no Task log line names (task, `fix` and `G4` lines all count) is a candidate: a hotfix,
+  another agent, a change outside the loop.
 - **Its files:** the plan's Files plus every file those commits changed, and uncommitted changes
   in them.
 - More than about three files to map → a sub-agent if your agent has one, briefed to return the
@@ -44,7 +45,7 @@ the same area.
 | A field, column, index or migration | spec → Data; plan → Data model |
 | A limit, constant, default, role or error code | an AC, BR or NFR; plan → Value sourcing |
 | A file | plan → Files |
-| A dependency | constitution → Stack |
+| A dependency | `standards.md` → Dependencies, or constitution → Stack |
 | Anything under spec → Out of scope | always drift |
 | A commit outside any task | the task it should have been |
 
@@ -71,7 +72,7 @@ change it. Several findings → one table, one answer per row.
 | Code wrong | the spec is right; the code went past or against it | roll back: a fix task by `/pantoo:plan-feature NNN` (amend), naming the task it corrects, then `build-feature` |
 | Spec incomplete | the code is right; the spec missed it | spec first: `/pantoo:write-spec NNN` (update, a DEC), then `plan-feature` amends, then a task if the code must change |
 | Plan gap | the spec covers it; the plan didn't name the file, field or pattern | `/pantoo:plan-feature NNN` amends; no code change |
-| Task wrong | an accepted task with nothing built, or built under another task | the task back to `doing` with a Rejection log line; `build-feature` |
+| Task wrong | an accepted task with nothing built, or built under another task | the task back to `doing` with a Rejection log line (`Done`, `Now`, a `done` roadmap row too); `build-feature` |
 
 - A whole commit outside any task that the spec never asked for → offer `git revert <sha>` as the
   rollback (recommended when nothing depends on it); a revert is a commit, so ask first.
@@ -87,7 +88,8 @@ In `tasks.md` → Drift log, newest first, one line per finding:
 
 A finding already in the log as `open` → don't add it again: closed now (the fix accepted, the
 DEC written, the revert committed) → set it `closed YYYY-MM-DD`; still there → leave it open and
-list it again. Nothing found → one line: `YYYY-MM-DD · drift check: none · checked to <short sha>`.
+list it again. Every run also adds a Task log line:
+`YYYY-MM-DD · drift check <passed | n open> · <short sha>`, passed only with no `open` finding.
 
 At Beta or GA with open findings, the slice can't be marked `done`. Offer a commit of `tasks.md`
 (`docs(NNN): drift check`, no AI attribution); never commit unasked.
@@ -96,12 +98,14 @@ At Beta or GA with open findings, the slice can't be marked `done`. Offer a comm
 
 Order the routes: spec updates first, then plan amendments, then fix tasks and reverts.
 
-No open findings: at GA, `review-change` is next. At Beta this is the last step: with a passing
-verify report, offer to mark the slice `done` and move **Now** and **Next**.
+No open findings: check the Task log for the tier's earlier steps, each passing above (newer
+than) the last `accepted` or `fix` line: `G4 passed` or `waived` (Beta, GA), `verify PASS`. A
+missing one is next. All there: at GA, `review-change`; below GA, offer to mark the slice `done`
+and move **Now** and **Next**.
 
 ```
 Drift in feature NNN <name>: <n findings (c code wrong, s spec incomplete, p plan gap, t task wrong) | none>.
-Next: /clear, then <the first route: /pantoo:write-spec NNN | /pantoo:plan-feature NNN | /pantoo:build-feature NNN | none, at GA: /pantoo:review-change NN | none, below GA: mark the slice done>.
+Next: /clear, then <the first route: /pantoo:write-spec NNN | /pantoo:plan-feature NNN | /pantoo:build-feature NNN | none, a step missing: /pantoo:write-tests NNN or /pantoo:verify-feature NNN | none, at GA: /pantoo:review-change NNN | none, below GA: mark the slice done>.
 Heads-up: <only if real: a crossed Never; a revert waiting for a yes; findings still open from an earlier check>
 File: context/specs/NNN-slug/tasks.md
 ```

@@ -72,7 +72,7 @@ Change nothing. Report:
 - Branch, and ahead/behind its remote after `git fetch --quiet` (skip if not a repo).
 - Counts by status. For each `doing` slice with a feature folder: G1 (`spec.md` Status), G2
   (`plan.md` and `tasks.md` Status), `Done x / N` and `Now` from the `tasks.md` header, the
-  `G4 passed` line in its Task log, the count of `open` Drift log lines, and its latest reports in
+  latest `G4` line in its Task log, the count of `open` Drift log lines, and its latest reports in
   `context/reviews/` (`<date>-<NNN>-tests.md`, `-verify.md`, `-review.md`). An older single-file
   spec: its first unchecked Build plan task and the `<date>-<NN>-…` reports.
 - Decision debt: a constitution still `Draft` (G0) first, then every older spec with
@@ -82,7 +82,10 @@ Change nothing. Report:
   `doing` slice, or with none the first `todo`: Spec `needed` → `/pantoo:write-spec NN`; spec
   `Approved` (Prototype: drafted) with no approved plan → `/pantoo:plan-feature NNN`; tasks left,
   or a blank Spec → `/pantoo:build-feature`; every task `accepted` → the first step of the
-  tier's chain (plan step 5) with no record yet.
+  tier's chain (plan step 5) with no pass in the Task log above (newer than) the last `accepted`
+  or `fix` line: `G4 passed` or `waived`, `verify PASS`, `drift check passed`, `review passed`,
+  `pr written`. Its newest line is `verify FAIL` → `/pantoo:diagnose-problem NNN`; open drift →
+  the finding's route. Prototype, or every step passed → mark the slice `done`.
 
 ## replan
 

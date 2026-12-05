@@ -58,13 +58,16 @@ Read only the matching section of [references/templates.md](references/templates
 
 ## Finish
 
+`pr` for a feature folder → a `tasks.md` Task log line: `YYYY-MM-DD · pr written · <PR #N | chat>`.
 GA slice after `pr` → offer the record (recommended): write it as `record`, in this session.
 Then, or after a `record` that closes the chain, offer to mark the slice `done` and move **Now**
-and **Next**. `record` runs on request at any tier.
+and **Next**, only when the Task log shows `G4 passed` or `waived`, `verify PASS`,
+`drift check passed`, `review passed` and `pr written`, all above the last `accepted` or `fix`
+line; else Next is the first missing step. `record` runs on request at any tier.
 
 ```
 <Type> written: <PR #N created | PR #N updated | text below | path>.
-Next: <the obvious one: open the PR | write the record | commit the changelog or record | mark the slice done | share the postmortem>.
+Next: <the obvious one: the first missing gate's command | open the PR | write the record | commit the changelog or record | mark the slice done | share the postmortem>.
 Heads-up: <only if real: {{TBD}} facts missing from a postmortem, gates not run, commits with no clear purpose>
 File: <path, or "chat only">
 ```

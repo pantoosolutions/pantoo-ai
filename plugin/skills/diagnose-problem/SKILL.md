@@ -41,7 +41,9 @@ Say the mode and the reason in one line before doing anything else.
 
 A fix in a feature folder's code → once committed, add to its `tasks.md` → Task log, newest
 first: `YYYY-MM-DD · fix · <short sha> · <root cause>`. Without that line `check-drift` reads
-the commit as a change outside the loop.
+the commit as a change outside the loop. The line also makes earlier gate passes stale, so the
+tier's chain runs again: Alpha `/pantoo:verify-feature NNN`; Beta or GA `/pantoo:write-tests NNN`
+first.
 
 For a long hunt, run steps 1 to 4 in an Agent (`model: sonnet`) given this loop, the symptom and
 the reproduction; it must report the cause with its evidence, not just "fixed".
@@ -77,7 +79,7 @@ Offer the commit; never commit unasked.
 
 ```
 <Fixed: the root cause in one line | Reset: what to retry | Rethink: the wrong assumption | Drift: what disagrees>.
-Next: <commit the fix and its test | /clear, then /pantoo:save-session resume | /clear, then /pantoo:write-spec NNN, then /pantoo:plan-feature NNN | /clear, then /pantoo:check-drift NNN>.
+Next: <commit the fix and its test, then in a feature folder /clear and the tier's first gate (Alpha: /pantoo:verify-feature NNN, Beta or GA: /pantoo:write-tests NNN) | /clear, then /pantoo:save-session resume | /clear, then /pantoo:write-spec NNN, then /pantoo:plan-feature NNN | /clear, then /pantoo:check-drift NNN>.
 Heads-up: <only if real: siblings left, a design flaw behind the bug, an incident worth a postmortem (/pantoo:write-docs)>
 Files: <the files changed, context/session.md, or the spec>
 ```
