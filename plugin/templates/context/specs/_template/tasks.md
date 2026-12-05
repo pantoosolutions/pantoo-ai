@@ -39,5 +39,6 @@ _Newest first: `YYYY-MM-DD · T1 rejected · <the spec, plan or constitution lin
 
 ## Drift log
 
-_Code that went past or against the spec, newest first: `YYYY-MM-DD · <what> · <code wrong:
-fixed | spec incomplete: DEC-n, plan amended, T-n added | rolled back>`._
+_Written by `check-drift`. Code that went past or against the spec, newest first:
+`YYYY-MM-DD · <what, path:line> · <code wrong | spec incomplete | plan gap | task wrong> ·
+<route: T-n | DEC-n, plan amended | reverted sha> · <open | closed YYYY-MM-DD>`._
