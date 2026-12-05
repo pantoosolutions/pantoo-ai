@@ -59,10 +59,11 @@ nothing is overwritten wholesale, and nothing is written back to the source.
 
 ## screen <name>
 
-1. A screen with logic or a load-bearing choice → its slice goes through `/pantoo:write-spec` first.
-   Pure layout → `/impeccable shape <screen>` to agree on structure before code.
-2. Build it with `/pantoo:build-feature`, UI-first with mock data, against `DESIGN.md`, `PRODUCT.md`
-   and `context/ui/`. Don't name impeccable here. A website page (marketing, brand, landing, a web
+1. A screen with behaviour or a load-bearing choice → its slice goes through `/pantoo:write-spec`,
+   then `/pantoo:plan-feature`, first. Pure layout → `/impeccable shape <screen>` to agree on
+   structure before code.
+2. Build it with `/pantoo:build-feature` (UI-first with mock data is a choice the plan records),
+   against `DESIGN.md`, `PRODUCT.md` and `context/ui/`. Don't name impeccable here. A website page (marketing, brand, landing, a web
    app's public page) → read [references/taste.md](references/taste.md) first; taste applies while
    generating. An app screen → no taste. A native mobile screen (kind `mobile`) → no taste either:
    follow the platform's patterns (navigation, safe areas, system type sizes) where `DESIGN.md` is
@@ -82,7 +83,7 @@ One screen per session: critique gets vague across several.
 | Motion, when the screen moves | `/review-animations <screen>`, then fix | Sonnet · medium |
 | Final pass | `/impeccable polish <screen>` | Sonnet · medium |
 | One aspect off | `/impeccable typeset`, `layout`, `colorize`, `bolder`, `quieter`, `clarify`; motion → `animate` | Sonnet |
-| Behaviour against the spec | `/pantoo:verify-feature` (impeccable doesn't check ACs) | Sonnet · medium |
+| Behaviour against the spec | `/pantoo:verify-feature` reads the spec's ACs (impeccable doesn't) | Sonnet · medium |
 
 `review-animations` runs only when typed, so ask the developer to type it; never route motion to
 `/impeccable animate`. Motion values (durations, easings) go in `DESIGN.md` first, like any value.
