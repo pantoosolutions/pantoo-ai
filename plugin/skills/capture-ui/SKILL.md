@@ -18,7 +18,8 @@ them into the stack.
 2. **Registry first.** No `context/ui/registry.md` → this isn't set up as a UI project: say so and
    suggest `/pantoo:start-project`. Registry empty and the UI already has more than ~5 components →
    recommend `audit` first.
-3. **Read** the component, `context/ui/tokens.md` and `DESIGN.md`. Extract only what makes components
+3. **Read** the component, `context/ui/tokens.md` and `DESIGN.md`; when it belongs to a feature,
+   that folder's `plan.md` → UI too (the tokens and components it meant to reuse or add). Extract only what makes components
    look like they belong together:
 
    | Capture | Skip |
