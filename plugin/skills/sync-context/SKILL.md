@@ -4,7 +4,7 @@ description: After a change lands, brings the shared context in line with the co
 argument-hint: "[uncommitted]"
 ---
 
-Recommended: Sonnet · low.
+Recommended: smart · low.
 
 ## 1. Scope
 

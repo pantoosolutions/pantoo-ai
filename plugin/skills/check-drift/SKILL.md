@@ -4,7 +4,7 @@ description: Compares a feature's code with its spec, plan and tasks in both dir
 argument-hint: "[NNN | slice number] [NNN…]"
 ---
 
-Recommended: Sonnet · medium; Sonnet · high for auth, payments, permissions or personal data.
+Recommended: smart · medium; smart · high for auth, payments, permissions or personal data.
 
 **The golden rule:** the spec is the source of truth. Code never runs ahead of it, and when they
 disagree, one of them changes: the code back to the spec, or the spec first, then the plan, then

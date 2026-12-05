@@ -4,7 +4,7 @@ description: Records the visual patterns of a UI component just built (surfaces,
 argument-hint: "[path | audit]"
 ---
 
-Recommended: Sonnet · low; Sonnet · medium for `audit`.
+Recommended: smart · low; smart · medium for `audit`.
 
 The registry is what the next session matches against, so it holds the patterns as built, named by
 their `DESIGN.md` token roles. It never defines a value: `DESIGN.md` owns values, `ui/tokens.md` maps

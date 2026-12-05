@@ -22,9 +22,9 @@ Heads-up.
 ## 2. Send them to a different model
 
 Ask which model wrote the strings, unless this run already asked who wrote the code. Spawn
-`deep-reviewer`: Sonnet or Haiku wrote them → its default (Opus); Opus wrote them →
-`model: sonnet`; Fable → default. A developer or client wrote them → default. Never the writer's
-model, never Haiku.
+`deep-reviewer`: smart or fast wrote them → its default (deep); deep wrote them → smart (Claude
+Code: `model: sonnet`; Fable wrote them → default). A developer or client wrote them → default.
+Never the writer's model, never fast.
 
 The prompt holds the grouped strings, the path to `context/copy.md`, and this brief, with no
 diff, spec or summary of the change:

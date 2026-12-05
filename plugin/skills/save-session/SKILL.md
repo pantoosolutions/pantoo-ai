@@ -4,7 +4,7 @@ description: Saves where the work stands to context/session.md at the end of a s
 argument-hint: "save | resume"
 ---
 
-Recommended: Sonnet · low.
+Recommended: smart · low.
 
 No argument: `resume` if this conversation has done no work yet, otherwise `save`. Say which.
 

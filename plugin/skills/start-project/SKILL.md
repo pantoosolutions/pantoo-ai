@@ -4,7 +4,7 @@ description: Sets up a project's context/ and runs its intake — an interview f
 argument-hint: "[new | existing | migrate]"
 ---
 
-Recommended: Opus · high. The intake decides scope, stack and invariants; a weak read here
+Recommended: deep · high. The intake decides scope, stack and invariants; a weak read here
 propagates into every later session.
 
 ## 1. Read the state (change nothing)

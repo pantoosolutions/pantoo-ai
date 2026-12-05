@@ -4,7 +4,7 @@ description: A fresh-model code review of a branch or an uncommitted change, in 
 argument-hint: "[NNN | slice number | uncommitted | release | with <model>]"
 ---
 
-Recommended: Sonnet · low for this session. The review itself runs in the `deep-reviewer` agent.
+Recommended: smart · low for this session. The review itself runs in the `deep-reviewer` agent.
 
 ## 1. Scope
 
@@ -21,18 +21,18 @@ Recommended: Sonnet · low for this session. The review itself runs in the `deep
 
 ## 2. Pick a reviewer that didn't write the code
 
-A model reviewing its own output shares its blind spots. Ask once which model wrote most of the
-code, recommending this session's model (work handed to `implementer` was Sonnet).
+A model reviewing its own output shares its blind spots. Ask once which tier wrote most of the
+code, recommending this session's (work handed to `implementer` was smart).
 
 | Author | Reviewer |
 | --- | --- |
-| Sonnet or Haiku | `deep-reviewer` (Opus) |
-| Opus | `deep-reviewer` with `model: sonnet` |
-| Fable | `deep-reviewer` (Opus) |
+| smart or fast | `deep-reviewer` on its default, deep |
+| deep | `deep-reviewer` on smart (Claude Code: `model: sonnet`) |
 
-Never the author's model, never Haiku. `with <model>` overrides the table unless it names the
-author. Opus wrote a sensitive change → also offer Fable as the reviewer; it bills to usage
-credits, so only on an explicit yes. Say the choice in one line before starting.
+Never the author's model, never fast. `with <model>` overrides the table unless it names the
+author. Claude Code: Fable wrote it → the default (Opus); Opus wrote a sensitive change → also
+offer Fable as the reviewer; it bills to usage credits, so only on an explicit yes. Say the
+choice in one line before starting.
 
 ## 3. Review
 

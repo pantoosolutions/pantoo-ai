@@ -4,7 +4,7 @@ description: When something goes wrong, sorts it before acting. A bug gets a roo
 argument-hint: "[the symptom]"
 ---
 
-Recommended: Sonnet · high. When a round here didn't land: `/clear`, `/model opus`, Opus · high.
+Recommended: smart · high. When a round here didn't land: start fresh on deep · high (Claude Code: `/clear`, `/model opus`).
 
 ## 1. Capture the symptom
 
@@ -45,8 +45,9 @@ the commit as a change outside the loop. The line also makes earlier gate passes
 tier's chain runs again: Alpha `/pantoo:verify-feature NNN`; Beta or GA `/pantoo:write-tests NNN`
 first.
 
-For a long hunt, run steps 1 to 4 in an Agent (`model: sonnet`) given this loop, the symptom and
-the reproduction; it must report the cause with its evidence, not just "fixed".
+For a long hunt, run steps 1 to 4 in a sub-agent on smart (Claude Code: `model: sonnet`), if your
+agent can run one, given this loop, the symptom and the reproduction; it must report the cause
+with its evidence, not just "fixed". Else run them here.
 
 ## reset
 

@@ -4,7 +4,7 @@ description: Orders a project's work into slices in context/roadmap.md (build or
 argument-hint: "[replan | <slice to add>]"
 ---
 
-Recommended: Opus · high to plan or replan. The bare status readout is fine on Sonnet · low.
+Recommended: deep · high to plan or replan. The bare status readout is fine on smart · low.
 
 ## Pick the mode
 

@@ -8,7 +8,8 @@ superseded attempts.
 
 ## Models for this project
 
-Routing follows the global model-and-token-strategy rule. Specific to this project:
+Skills name model tiers: deep = Opus, smart = Sonnet, fast = Haiku. Routing follows the global
+model-and-token-strategy rule. Specific to this project:
 
 - High-risk areas (design on Opus · high, build on Sonnet · high, `deep-reviewer` before
   release): {{AUTH_PAYMENTS_DATA_PATHS}}.

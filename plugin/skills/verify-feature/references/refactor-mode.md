@@ -3,8 +3,9 @@
 For a change that must not alter behaviour. "Works" means the outputs are identical before and
 after. This is the safety net when the project has no test suite.
 
-Run it in an Agent (`model: sonnet`, tools to run the app and read files) so the two sets of
-outputs stay out of the main context. Brief it with the steps below, the base ref and the surfaces.
+Run it in a sub-agent on smart (Claude Code: `model: sonnet`), with tools to run the app and read
+files, so the two sets of outputs stay out of the main context. Brief it with the steps below, the
+base ref and the surfaces. No sub-agents → run the steps here and keep only the differences.
 
 1. **Surfaces.** From the diff, pick the endpoints, queries, jobs, pages or commands the change
    reaches, one or two per changed area, favouring output that would show a shift.

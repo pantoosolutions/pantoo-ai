@@ -4,7 +4,7 @@ description: Gate G4 for a built feature. Checks that every acceptance criterion
 argument-hint: "[NNN | slice number | uncommitted | <path>]"
 ---
 
-Recommended: Sonnet · medium; Sonnet · high for auth, payments or permissions.
+Recommended: smart · medium; smart · high for auth, payments or permissions.
 
 A test is only as good as what it expects: G4 proves the tests check what the spec says, not what
 the code does. Writes test files only; its one change to application code is a break, restored.

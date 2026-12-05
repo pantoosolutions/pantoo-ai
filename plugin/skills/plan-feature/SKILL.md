@@ -4,7 +4,7 @@ description: Turns an approved spec into plan.md (architecture, constitution che
 argument-hint: "<NNN | slice number>"
 ---
 
-Recommended: Opus · high. Every task is built from this plan, so a gap here is built in.
+Recommended: deep · high. Every task is built from this plan, so a gap here is built in.
 
 Writes `plan.md` and `tasks.md` in the feature folder, and one roadmap line. Writes no code.
 

@@ -4,7 +4,7 @@ description: Runs the real app against a feature's acceptance criteria, business
 argument-hint: "[NNN | slice number or name]"
 ---
 
-Recommended: Sonnet · medium.
+Recommended: smart · medium.
 
 Green tests and code that "should work" are not evidence. Pass only what you watched happen.
 

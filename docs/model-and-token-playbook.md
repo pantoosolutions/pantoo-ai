@@ -30,7 +30,9 @@ at boundaries.
 
 ## 2. Which model for which work
 
-Each skill states its own recommended model on its second line. This table matches them.
+Each skill states its recommended model tier and effort near the top, so the skills read the same
+in any coding agent. In Claude Code the tiers are deep = Opus, smart = Sonnet, fast = Haiku. This
+table matches them.
 
 | Work | Model · effort | Why |
 | --- | --- | --- |

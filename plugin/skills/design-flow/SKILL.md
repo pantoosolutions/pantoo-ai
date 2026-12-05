@@ -4,7 +4,7 @@ description: Routes design work in a UI project to the right tool for the step i
 argument-hint: "[look | sync | screen <name> | review <screen> | change-look]"
 ---
 
-Recommended: Opus · high to set the look and for the first screens; Sonnet · medium for screens
+Recommended: deep · high to set the look and for the first screens; smart · medium for screens
 that reuse the registry.
 
 One generator, one reviewer: **taste** shapes website pages, **impeccable** judges every screen,
@@ -76,14 +76,14 @@ One screen per session: critique gets vague across several.
 
 ## review <screen>
 
-| Step | Run | Model |
+| Step | Run | Tier |
 | --- | --- | --- |
-| Design quality against `PRODUCT.md` | `/impeccable critique <screen>`, then fix | Opus · high |
-| Accessibility, performance, responsive | `/impeccable audit <screen>`, then fix | Sonnet · medium |
-| Motion, when the screen moves | `/review-animations <screen>`, then fix | Sonnet · medium |
-| Final pass | `/impeccable polish <screen>` | Sonnet · medium |
-| One aspect off | `/impeccable typeset`, `layout`, `colorize`, `bolder`, `quieter`, `clarify`; motion → `animate` | Sonnet |
-| Behaviour against the spec | `/pantoo:verify-feature` reads the spec's ACs (impeccable doesn't) | Sonnet · medium |
+| Design quality against `PRODUCT.md` | `/impeccable critique <screen>`, then fix | deep · high |
+| Accessibility, performance, responsive | `/impeccable audit <screen>`, then fix | smart · medium |
+| Motion, when the screen moves | `/review-animations <screen>`, then fix | smart · medium |
+| Final pass | `/impeccable polish <screen>` | smart · medium |
+| One aspect off | `/impeccable typeset`, `layout`, `colorize`, `bolder`, `quieter`, `clarify`; motion → `animate` | smart |
+| Behaviour against the spec | `/pantoo:verify-feature` reads the spec's ACs (impeccable doesn't) | smart · medium |
 
 `review-animations` runs only when typed, so ask the developer to type it; never route motion to
 `/impeccable animate`. Motion values (durations, easings) go in `DESIGN.md` first, like any value.

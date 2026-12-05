@@ -4,6 +4,8 @@ Applies to every session. The goal is the best result for the least plan usage. 
 first: save tokens by cutting waste, never by skimping on thinking a task needs. The reasoning is
 in `docs/model-and-token-playbook.md` in the pantoo-ai repo.
 
+Skills name tiers: deep = Opus, smart = Sonnet, fast = Haiku.
+
 Cost order: Haiku (about 1/20 of Sonnet) < Sonnet < Opus (about 2x Sonnet). The biggest savings
 come from small context and from sending reading-heavy work to Haiku, not from avoiding Opus.
 Never switch to a model that bills outside the user's plan without their explicit OK.

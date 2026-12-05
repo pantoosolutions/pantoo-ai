@@ -4,8 +4,8 @@ description: Builds a feature from its approved tasks.md one task at a time. For
 argument-hint: "[NNN | slice number]"
 ---
 
-Recommended: Sonnet · medium; Sonnet · high for auth, payments, permissions, uploads or
-migrations. On Opus, hand each task to the `implementer` agent and audit what it returns.
+Recommended: smart · medium; smart · high for auth, payments, permissions, uploads or
+migrations. On the deep tier, hand each task to the `implementer` agent and audit what it returns.
 
 ## 1. Find the feature
 

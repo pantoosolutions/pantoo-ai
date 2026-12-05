@@ -4,7 +4,7 @@ description: Writes a PR description, a changelog entry, release notes, a blamel
 argument-hint: "pr | changelog | release-note | postmortem | record [NNN]"
 ---
 
-Recommended: Sonnet · low; Sonnet · medium for a postmortem.
+Recommended: smart · low; smart · medium for a postmortem.
 
 Every sentence traces to a commit, a diff hunk, a spec, a review or a fact the developer gave. Never
 invent a change, a cause or a timeline entry. Pitch each document at the people who act on it.

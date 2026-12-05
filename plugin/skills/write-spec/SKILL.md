@@ -4,7 +4,7 @@ description: Writes a feature's spec.md (what and why only: problem, users, succ
 argument-hint: "<slice number | feature | NNN to update>"
 ---
 
-Recommended: Opus · high. Every later file is built from the spec, so a gap here spreads.
+Recommended: deep · high. Every later file is built from the spec, so a gap here spreads.
 
 Writes `spec.md` and, on approval, a few roadmap lines. No libraries, files or code: the how is
 `plan-feature`'s.

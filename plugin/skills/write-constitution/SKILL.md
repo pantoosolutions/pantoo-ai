@@ -4,7 +4,7 @@ description: Drafts, checks, locks and amends context/constitution.md, the rules
 argument-hint: "[lock | amend <the change>]"
 ---
 
-Recommended: Opus · high. Every later gate checks work against this file, so a vague rule spreads.
+Recommended: deep · high. Every later gate checks work against this file, so a vague rule spreads.
 
 Writes `context/constitution.md` and one roadmap line. Writes no code and never edits a file the
 team owns.
