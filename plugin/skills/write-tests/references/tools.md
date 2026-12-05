@@ -1,6 +1,17 @@
 # Runner notes
 
-Read only the section for the runner in use. Match the repo's existing test style over anything here.
+Read the strategy table and only the section for the runner in use. Match the repo's existing test
+style over anything here.
+
+## Strategy by kind of file
+
+| File | Test |
+| --- | --- |
+| Logic (utils, services, hooks, domain) | Unit: real inputs, asserted outputs; edges and errors exhaustively |
+| Component | Render, interact as a user, assert what the user perceives (text, role, state), plus accessibility |
+| Page or flow | End to end on the main path and one failure path, if an e2e tool is set; else at component level |
+| API route, server action, handler | Integration: call it; assert status, body shape, and the bad input, unauthorized and not found answers |
+| CLI or job | Run it; assert exit code, output and side effects, including invalid arguments |
 
 ## Placement
 
@@ -16,7 +27,8 @@ Read only the section for the runner in use. Match the repo's existing test styl
 
 ## Every runner
 
-- Test names are sentences: "returns null when the cart is empty".
+- Test names are sentences, led by the spec item or TP row they cover when there is one:
+  "BR-2: rejects a rating above 5".
 - One behaviour per test; arrange, act, assert.
 - The public interface, never internals or private calls.
 - Every async call awaited; no dependence on order, real time or the network.

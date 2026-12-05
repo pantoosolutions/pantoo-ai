@@ -39,8 +39,9 @@ three files to locate → a sub-agent map first, if your agent has one.
 Set the task `doing`. Build only its files and its checks.
 
 - **Tests first, from the plan:** write the task's test-plan rows as tests with the plan's
-  expected values, watch them fail, then write the code until they pass. Prototype: tests are
-  optional. A guard test you add: break what it guards once and watch it fail, then restore.
+  expected values, each named for what it covers ("BR-2: rejects a rating above 5"), watch
+  them fail, then write the code until they pass. Prototype: tests are optional. A guard test
+  you add: break what it guards once and watch it fail, then restore.
 - **Deviations:** a file the task doesn't list, a pattern the plan didn't name, a value with no
   source. Small and inside the plan's intent (an import, a helper) → note it for the report.
   Anything else → stop and ask.

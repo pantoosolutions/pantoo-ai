@@ -1,96 +1,120 @@
 ---
 name: write-tests
-description: Writes tests for a change (uncommitted work, a branch or a slice) with the framework recorded in context/standards.md, asking and saving it on the first run. Tests trace to the spec's acceptance criteria, follow a strategy per kind of file, and never change application code. Use after verify-feature at Beta or GA, or whenever a change needs tests.
-argument-hint: "[slice number | uncommitted | <path>]"
+description: Gate G4 for a built feature. Checks that every acceptance criterion, business rule, abuse case and NFR in scope has a passing test, writes the ones the plan's test plan still owes, audits each assertion's expected value against the spec, and breaks the code once per rule to prove a test catches it. Code that breaks the spec goes back to its task. Also writes tests for a change with no spec. Use after build-feature at Beta or GA, or whenever a change needs tests.
+argument-hint: "[NNN | slice number | uncommitted | <path>]"
 ---
 
-Recommended: Sonnet · medium; Sonnet · high when the change touches auth, payments or permissions.
+Recommended: Sonnet · medium; Sonnet · high for auth, payments or permissions.
 
-Test what a caller relies on and what would break someone, not lines for a coverage number. Writes
-test files and, at most, a minimal runner config. Never edits application code to make a test pass.
+A test is only as good as what it expects: G4 proves the tests check what the spec says, not what
+the code does. Writes test files only; its one change to application code is a break, restored.
 
-## 1. Scope
+## 1. Find the feature
 
-- A path → those files. A slice → its spec's Build plan files plus the branch diff. `uncommitted`, or
-  on the base branch → `git diff --name-only --diff-filter=ACMR HEAD` plus
-  `git ls-files --others --exclude-standard`. Otherwise the branch since `git merge-base <base> HEAD`,
-  uncommitted work included.
-- Drop what isn't testable code: existing tests, config, lockfiles, generated output, styles, type-only
-  declarations, docs.
-- Nothing left → ask: test the last commit (recommended), name files, or stop.
-- More than 15 files → ask: logic and API files first (recommended, the rest listed as not covered),
-  all of them in batches, or a narrower set.
-- The contract: the slice's spec → `## Requirements` (the `AC-n` list), and its latest
-  `context/reviews/*-verify.md` for what verify already watched. No spec → test the behaviour the diff
-  shows and say the tests aren't traced.
+An argument → that feature folder (a slice number → its roadmap Spec link). None → the roadmap's
+**Now**. `uncommitted` or a path → no feature: go to [No spec](#no-spec).
+
+- Every task in `tasks.md` is `accepted` (G3), else `/pantoo:build-feature NNN` first.
+- Uncommitted changes in the feature's files → ask to commit or stash them: step 5 restores
+  files with git.
+- **Tier** (the slice's `[tier]`, else the roadmap's): **Prototype, Alpha** → G4 is off; say so
+  and offer to write the test plan's missing tests with no gate. **Beta** → business rules are in
+  scope; ACs are traced and listed, not gated. **GA** → every AC, BR, abuse case and NFR.
+
+Read: the constitution → Testing, `spec.md`, `plan.md` → Test plan, `tasks.md`, `known-issues.md`.
 
 ## 2. Framework
 
-Read `context/standards.md` → Testing.
+The constitution's Testing names the runner, path pattern and command: use them, and read
+[references/tools.md](references/tools.md) → the strategy table and the runner's section.
 
-| Testing says | Do |
+- A placeholder or no command → ask which runner (recommend one already in the repo, else Vitest
+  for JS/TS, pytest for Python, `testing` for Go); amend Testing as `write-constitution` step 4
+  does. "No runner", by choice → G4 can't pass: ask to add one by amendment (recommended) or to
+  waive G4 for this feature, with the reason in the report.
+- A tool that isn't installed is a dependency: ask before installing, then add it to the
+  constitution's Stack. Declined → write the tests anyway and report the install command.
+
+## 3. Coverage
+
+Trace each in-scope spec item → its TP rows → the test for each row: the ID in the test name,
+else the test files of the task that names the row. Run the suite through the `verifier` agent if
+your agent has one (terse reporter), else run it and keep only the failures.
+
+| Found | Do |
 | --- | --- |
-| A framework, path pattern and command | use them |
-| No runner, by choice (e.g. "typecheck + verify-feature") | write no suite: run the typecheck through `verifier`, say so, stop |
-| Placeholders or `{{TBD}}` | detect, ask, save (below) |
+| A row with a passing test | audit it (step 4) |
+| A row with no test | write it from the row: its Level, Given and Expected |
+| A spec item with no row | add the row to plan.md's Test plan, Expected from the spec, with an Amendments line; then write it |
+| A failing test | step 6 decides whether the test or the code is wrong |
+| Can't be automated (an email arrives, it looks right) | list it as owed to `verify-feature` |
+| A test traced to no spec item | keep it; list it as possible drift for `/pantoo:check-drift NNN` |
 
-Detect: the package manager from the lockfile; a runner already in the manifest or the repo (`vitest`,
-`jest`, `node:test`, `pytest`, `go test`, `cargo test`). Ask one question, recommending the runner
-already present, else Vitest (JS/TS), pytest (Python), `testing` + testify (Go). Add an end-to-end tool
-(Playwright recommended) only if pages or flows changed. Write the answer into Testing, including
-"no runner" when that's the choice.
+Writing: extend the file that already covers the source; never rewrite a hand-written test (a
+stale one is listed). Mock only boundaries (network, database, clock, randomness, file system).
+No assertion with a fallback (`?? 0`, an optional skip): a missing value must fail.
 
-A tool that isn't installed is a dependency: ask before installing, and add it to `standards.md` →
-Approved dependencies. Declined → write the tests anyway and report the install command.
+## 4. Oracle audit
 
-## 3. Write
+Check every assertion in the trace against its row and the spec line behind it. Blind when you
+can: a sub-agent that didn't write the code, given the spec, the test plan and the test files but
+not the application code, so the code can't suggest the answer. Else inline, spec first.
 
-Read [references/tools.md](references/tools.md) → the section for the chosen runner, and the files
-under test. More than ~10 files → the `Explore` agent returns a map first.
+| Verdict | Means | Do |
+| --- | --- | --- |
+| Matches | the expected value is the spec's | nothing |
+| Fitted | differs from the spec, or was edited after the test first ran (`git log -p` on the test file) | restore the spec's value; now failing → step 6 |
+| Weak | asserts presence, truthiness, a call or a snapshot where the spec states a value; catches any error; mocks the unit under test | assert the spec's value |
+| Unsourced | no spec line gives the value | a spec question for the developer: `/pantoo:write-spec NNN` |
 
-| File | Test |
-| --- | --- |
-| Logic (utils, services, hooks, domain) | Unit: real inputs, asserted outputs; edges and errors exhaustively |
-| Component | Render, interact as a user, assert what the user perceives (text, role, state), plus accessibility |
-| Page or flow | End to end on the main path and one failure path, if an e2e tool is set; else at component level |
-| API route, server action, handler | Integration: call it; assert status, body shape, and the bad input, unauthorized and not found answers |
-| CLI or job | Run it; assert exit code, output and side effects, including invalid arguments |
+## 5. Break it once
 
-- **Trace:** every automatable AC gets a test with `AC-n` in its name. An AC that can't be automated
-  (an email arrives, it looks right) goes under Not covered, owed to `verify-feature`.
-- **Calibrate to the roadmap's Principle:** lock in what this slice made real; never assert a real
-  backend behind a slice that mocks it by plan.
-- **Security:** auth, sessions, permissions, payments or personal data in scope → add forbidden
-  access, missing or tampered credentials, and nothing sensitive in responses or logs.
-- **Existing tests:** extend the file that covers the source; never write a second one or rewrite
-  hand-written tests. One that looks stale → Not covered, for the developer.
-- **Config:** create a minimal one only when the runner can't start without it. Never edit an existing one.
-- Mock only boundaries (network, database, clock, randomness, file system). Freeze time when it
-  matters. No assertion with a fallback (`?? 0`, an optional skip): a missing value must fail.
-- Once per new test file: change one expected value, watch the test fail, restore it.
+For each in-scope business rule and abuse case, and at GA each AC that carries logic (a
+calculation, a limit, a permission): make the smallest break that violates it on the line it
+depends on (flip a comparison, drop a guard or the auth check, change a limit, return early);
+run only its tests, and at least one must fail; restore with `git restore <file>` and confirm
+`git diff --quiet` on application code.
 
-Text users read changed, `context/copy.md` exists and the project has no copy check → offer one
-([references/copy-guard.md](references/copy-guard.md)); a yes covers its test file.
+A break no test catches is a survivor: strengthen the test, then break again. A mutation tool
+Testing names (Stryker, mutmut) may run instead, on the feature's files. Never leave a break in
+place or commit mid-step; a run cut off → restore first.
 
-## 4. Run
+## 6. Failures
 
-Run through the `verifier` agent with the terse reporter; on retries, only the failing files.
+- The test is wrong (import, selector, setup) → fix it; after two tries, list it as failing.
+- The code breaks the spec → never touch the code or weaken the test. Reject the task that owns
+  the code: a Rejection log line quoting the AC or BR and naming the test, the task back to
+  `doing`, `Now` in the header. G4 fails.
 
-- Fails because the test is wrong (import, selector, setup) → fix the test.
-- Fails because the code breaks its spec → leave it failing, record it under Bugs found, move on.
-  Never weaken the assertion or touch the code.
+## 7. Gate G4
 
-Stop when only real bugs fail or all pass.
+Write `context/reviews/<YYYY-MM-DD>-<NNN>-tests.md`: a trace table (spec item · TP rows · test
+path and name · result · oracle verdict · break caught); tests written or strengthened and rows
+added to the plan; what's owed to `verify-feature`, spec questions, possible drift, bugs
+(path:line and the expectation). Result: **PASS** (every in-scope item has a passing test, no
+Fitted or Weak verdict, no survivor, no bug), **FAIL**, or **WAIVED** with the reason.
+
+Show the summary and ask: accept G4 (recommended on PASS), or hold. Accepted → a Task log line
+in `tasks.md`: `YYYY-MM-DD · G4 passed · <report file>`. Offer a commit of the test files and
+`plan.md` (`test(NNN): …`, no AI attribution); never commit unasked.
+
+## No spec
+
+`uncommitted`, or on the base branch → `git diff --name-only --diff-filter=ACMR HEAD` plus
+`git ls-files --others --exclude-standard`; a path → those files; else the branch since
+`git merge-base <base> HEAD`. Drop what isn't testable code. More than 15 files → ask: logic and
+API files first (recommended), all in batches, or a narrower set. Test what the code and its docs
+show, by tools.md's strategy table; break each new test's target once; run. No gate and no
+report: say the tests aren't traced to a spec. Code that looks wrong is listed, never fixed.
 
 ## Finish
 
-Tier (the slice's `[tier]`, else the roadmap's): **Beta** and everything passes → offer to mark the
-slice `done` and move **Now** and **Next**. **GA** → `review-change` is next. Bugs found → the slice
-stays `doing`. Offer a commit (`test(<scope>): …`, no AI attribution); never commit unasked.
+User-facing text changed, `context/copy.md` exists and there's no copy check → offer one
+([references/copy-guard.md](references/copy-guard.md)); a yes covers its test file.
 
 ```
-Tests for <slice NN | the change>: <N tests in M files, X passed, Y failed | written, not run: why>.
-Next: <bugs: /pantoo:diagnose-problem <first bug> | Beta: mark done | GA: /clear, then /pantoo:review-change NN | install: <command>>.
-Heads-up: <only if real: each bug as path:line and the failed expectation; ACs not covered and why>
-Files: <the test files>
+G4 for feature NNN <name>: <PASS | FAIL | WAIVED>, <n> spec items, <t> tests (<w> written, <s> strengthened), <b> breaks caught.
+Next: /clear, then <PASS: /pantoo:verify-feature NNN | bug: /pantoo:build-feature NNN | spec question: /pantoo:write-spec NNN | install: <command>>.
+Heads-up: <only if real: bugs as path:line and the failed expectation; owed to verify-feature; survivors; possible drift>
+Files: context/reviews/<file>, <test files>
 ```
