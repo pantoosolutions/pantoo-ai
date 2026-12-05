@@ -38,6 +38,8 @@ Use the project's own commands: `context/constitution.md` → Commands, then `pa
 scripts, `Makefile`, `docker-compose`. In a monorepo, run the affected app. Can't tell how, or it needs seed data or
 credentials you don't have → ask.
 
+No sub-agents → run what this section sends to `verifier` yourself and keep only the failures.
+
 First, through the `verifier` agent: the project's build and its full test suite. Then every name
 the diff references but doesn't define (a token, CSS variable, env var, route, import) resolves:
 grep for its definition in the built or generated output, not in the source it's generated from.

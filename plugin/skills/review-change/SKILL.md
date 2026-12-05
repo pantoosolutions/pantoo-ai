@@ -37,7 +37,9 @@ choice in one line before starting.
 ## 3. Review
 
 Spawn the reviewer with the base, the diff command, the changed files, the spec (the folder, or the
-older file read down to `## Record`) and this brief:
+older file read down to `## Record`) and this brief. No sub-agents → review here only if this is a
+new session on the reviewer's tier that didn't write the code; else say which tier to start one on,
+and stop.
 
 > Review in three layers and tag each finding with its layer.
 > 1. **Spec compliance:** every user story, acceptance criterion, business rule, abuse case and

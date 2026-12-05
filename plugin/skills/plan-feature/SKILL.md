@@ -25,7 +25,7 @@ invariants; `standards.md`; `libraries.md`; the `security.md` rules the spec's s
 `known-issues.md` for the area; for UI, `DESIGN.md` and `context/ui/registry.md`. Then the code
 the feature touches: search first, read only what you need. More than about three files to
 survey → a sub-agent if your agent has one. A library API you'd write from memory → look up the
-current docs first (`docs-researcher`, or the library's docs).
+current docs first (`docs-researcher` if your agent has one, else the library's docs).
 
 ## 3. Write plan.md
 

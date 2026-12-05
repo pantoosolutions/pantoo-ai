@@ -5,7 +5,8 @@ argument-hint: "[NNN | slice number]"
 ---
 
 Recommended: smart · medium; smart · high for auth, payments, permissions, uploads or
-migrations. On the deep tier, hand each task to the `implementer` agent and audit what it returns.
+migrations. On the deep tier, hand each task to the `implementer` agent, if your agent can run it, and audit
+what it returns.
 
 ## 1. Find the feature
 

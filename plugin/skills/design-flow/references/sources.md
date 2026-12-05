@@ -6,7 +6,7 @@ source with its way; this file says how to read each way, how to record it, and 
 Tool facts (official MCP server, sign-in, read and write tools, export quirks, plan needed) are in
 `<kit>/design-sources.json`. Read the tool's entry before touching it. Its `checked`
 date is more than six months old → say the facts may be stale, and check the tool's `docs` URL through
-`docs-researcher` before relying on a server URL or tool name.
+`docs-researcher` (no sub-agents: read it yourself) before relying on a server URL or tool name.
 
 ## 1. Where does the design live?
 

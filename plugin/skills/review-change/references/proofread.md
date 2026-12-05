@@ -24,7 +24,7 @@ Heads-up.
 Ask which model wrote the strings, unless this run already asked who wrote the code. Spawn
 `deep-reviewer`: smart or fast wrote them → its default (deep); deep wrote them → smart (Claude
 Code: `model: sonnet`; Fable wrote them → default). A developer or client wrote them → default.
-Never the writer's model, never fast.
+Never the writer's model, never fast. No sub-agents → the same rule as the review.
 
 The prompt holds the grouped strings, the path to `context/copy.md`, and this brief, with no
 diff, spec or summary of the change:

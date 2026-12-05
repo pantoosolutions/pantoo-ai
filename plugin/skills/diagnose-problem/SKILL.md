@@ -34,7 +34,7 @@ Say the mode and the reason in one line before doing anything else.
    experiment and go back to 2.
 4. **Fix the root** with the smallest change. No refactor rides along. State outside the code
    (local database rows, files the app wrote) → say what it holds and ask before changing it.
-5. **Prove it.** The reproduction passes; the suite passes (through the `verifier` agent); a
+5. **Prove it.** The reproduction passes; the suite passes (the `verifier` agent if your agent has one); a
    regression test fails without the fix and passes with it, where `constitution.md` → Testing
    says tests go. No test runner yet → keep the reproduction as a script and suggest `/pantoo:write-tests`.
 6. **Siblings.** Grep for the same bad assumption elsewhere. Fix those in scope; list the rest.

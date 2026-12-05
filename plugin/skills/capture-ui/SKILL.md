@@ -57,7 +57,8 @@ them into the stack.
 
 ## audit
 
-1. Find every component file (the stack's component folders; `Explore` agent for more than ~15 files).
+1. Find every component file (the stack's component folders; a search sub-agent
+   for more than ~15 files, if your agent has one).
 2. Per property in the capture table: list each variant found and where. List every raw value with
    `path:line`.
 3. Recommend one baseline per property: what `DESIGN.md` says, else what most components already use.

@@ -28,8 +28,8 @@ A project that already keeps these somewhere else → follow it.
 ## 2. Gather
 
 - Base: `main` if it exists, else `master`. `git log --oneline <base>..HEAD` and
-  `git diff --stat <base>...HEAD`, then read the diff itself. More than ~25 files → the `Explore`
-  agent summarises it by area first.
+  `git diff --stat <base>...HEAD`, then read the diff itself. More than ~25 files → a read-only
+  search sub-agent (Claude Code: `Explore`) summarises it by area first, if your agent has one.
 - The why: the feature folder's `spec.md` and `plan.md` (an older single-file spec: down to
   `## Record`), its reports in `context/reviews/`, and the roadmap's Decisions and notes for the
   slice. `pr` takes Testing from the latest `-tests.md` and `-verify.md` reports.
