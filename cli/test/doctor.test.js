@@ -60,6 +60,21 @@ test('v1 files left in a v2 context are named, not reported as a layout mismatch
   assert.equal(layout.note, 'v1 files left: context/plans/; /pantoo:start-project moves them');
 });
 
+test('doctor: a Draft constitution, an unrecorded source and a changed team file each warn', () => {
+  const dir = tmp();
+  scaffold(dir, { name: 'demo', kind: 'backend', ui: false, existing: false, multiSurface: false, local: false, share: false });
+  const check = (what) => projectChecks(dir, profile(tmp())).find((c) => c.what === what);
+  assert.equal(check('constitution').level, 'warn');
+  assert.equal(check('instruction sources'), undefined, 'kit-written files need no inventory row');
+  assert.equal(check('intake').note.includes('placeholders'), true);
+  fs.mkdirSync(path.join(dir, '.claude', 'rules'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.claude', 'rules', 'api.md'), 'REST only\n');
+  assert.match(check('instruction sources').note, /\.claude\/rules\/api\.md not in the inventory/);
+  const record = json(path.join(dir, '.pantoo.json'));
+  write(path.join(dir, '.pantoo.json'), { ...record, inherited: { ...record.inherited, '.claude/rules/api.md': { owner: 'team', goesTo: 'constitution.md', hash: 'old' } } });
+  assert.match(check('inherited files').note, /^\.claude\/rules\/api\.md changed since the intake read them/);
+});
+
 test('a shadcn project still on ui-styling is pointed at the official shadcn skill', () => {
   const dir = tmp();
   scaffold(dir, { name: 'demo', kind: 'web-app', ui: true, existing: false, multiSurface: false, local: false, share: false });

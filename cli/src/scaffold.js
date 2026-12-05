@@ -4,6 +4,7 @@ import { appendLines, excludeLocal, readIfExists, readJson, writeFile, writeJson
 import { kitRoot } from './paths.js';
 import { mergeSettings } from './settings.js';
 import { git as runGit } from './spawn.js';
+import { listSources, sourceHash } from '../../plugin/skills/start-project/scripts/state.mjs';
 
 export const templatesDir = path.join(kitRoot, 'plugin', 'templates');
 export const MANIFEST = readJson(path.join(templatesDir, 'manifest.json'), null);
@@ -36,11 +37,6 @@ const CODE_MARKERS = [
   'package.json', 'pyproject.toml', 'requirements.txt', 'go.mod', 'Cargo.toml', 'Gemfile',
   'composer.json', 'pom.xml', 'build.gradle', 'pubspec.yaml', 'src', 'app', 'lib',
 ];
-// Instructions written for other agents or by hand; start-project folds them into context/.
-const OTHER_CONTEXT = [
-  'CLAUDE.md', 'AGENTS.md', '.cursorrules', '.cursor/rules', '.windsurfrules', '.clinerules',
-  '.github/copilot-instructions.md', 'docs/specs', 'docs/scope', 'memory.md',
-];
 
 const exists = (dir, rel) => fs.existsSync(path.join(dir, rel));
 
@@ -54,14 +50,18 @@ export const isTracked = (dir, rel) => Boolean(git(dir, ['ls-files', '--', rel])
 // What is already in the folder, so `new` never writes over it.
 export function detect(dir) {
   const v1 = Object.keys(MANIFEST.v1).filter((rel) => rel.startsWith('context/') && exists(dir, rel));
+  // A layout 2 context has a roadmap and no constitution.
+  const v2 = exists(dir, 'context/roadmap.md') && !exists(dir, 'context/constitution.md');
   // `init --scope project` can write .pantoo.json before `new` has run: no layout, not set up.
   const record = readJson(path.join(dir, PROJECT_FILE), null);
   return {
     project: record?.layout ? record : null,
     init: record?.init ?? null,
     v1,
+    v2,
     hasCode: CODE_MARKERS.some((m) => exists(dir, m)),
-    other: OTHER_CONTEXT.filter((rel) => exists(dir, rel)),
+    // Instructions written by people or other agents; start-project inventories them.
+    other: listSources(dir, record ?? {}),
     tracked: ['CLAUDE.md', 'AGENTS.md'].filter((rel) => isTracked(dir, rel)),
     isRepo: git(dir, ['rev-parse', '--git-dir']) !== null,
   };
@@ -129,12 +129,13 @@ function writeAttributes(dir, existing) {
   return { what, status: 'added', note: existing ? 'if git already holds CRLF files, run `git add --renormalize .`' : '' };
 }
 
-// Writes context v2 into `dir`. Returns [{ what, status, note }].
+// Writes the current context layout into `dir`. Returns [{ what, status, note }].
 export function scaffold(dir, choices) {
   const results = [];
   const found = detect(dir);
-  // A v1 context/ is migrated by start-project, which needs the old files intact.
-  const skipContext = found.v1.length > 0;
+  // An older context/ is migrated by start-project, which needs the old files intact.
+  const skipContext = found.v1.length > 0 || found.v2;
+  const inherited = {};
 
   for (const [rel, rule] of Object.entries(MANIFEST.files)) {
     if (!applies(rule, choices)) continue;
@@ -145,8 +146,10 @@ export function scaffold(dir, choices) {
     }
     writeFile(path.join(dir, rel), render(rel, choices));
     results.push({ what: rel, status: 'added' });
+    // The kit wrote it, so start-project's inventory doesn't ask whose it is.
+    if (!rel.startsWith('context/') && rel.endsWith('.md')) inherited[rel] = { owner: 'kit', goesTo: 'kit file', hash: sourceHash(dir, rel) };
   }
-  if (skipContext) results.push({ what: 'context/', status: 'kept', note: `v1 layout; run /pantoo:start-project to migrate` });
+  if (skipContext) results.push({ what: 'context/', status: 'kept', note: `v${found.v2 ? 2 : 1} layout; run /pantoo:start-project to migrate` });
 
   if (choices.local) {
     if (!found.isRepo) throw new Error('--local needs a git repo (it hides the files in .git/info/exclude).');
@@ -175,7 +178,7 @@ export function scaffold(dir, choices) {
   const companions = [...KINDS[choices.kind].companions];
   const init = detect(dir).init;
   writeJson(path.join(dir, PROJECT_FILE), {
-    layout: skipContext ? 1 : MANIFEST.layout,
+    layout: found.v1.length ? 1 : found.v2 ? 2 : MANIFEST.layout,
     name: choices.name,
     kind: choices.kind,
     ui: choices.ui,
@@ -185,6 +188,7 @@ export function scaffold(dir, choices) {
     shared: Boolean(choices.share && !choices.local),
     companions,
     ...(init ? { init } : {}),
+    ...(Object.keys(inherited).length ? { inherited } : {}),
   });
   results.push({ what: PROJECT_FILE, status: 'added', note: companions.length ? `companions recorded: ${companions.join(', ')}` : '' });
   return results;

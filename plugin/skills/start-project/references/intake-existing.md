@@ -45,14 +45,13 @@ Present each with four parts: **what you found, with counts · what it costs · 
 recommendation · what you might be missing.**
 
 Soft answers: "both are fine" → "a new file tomorrow copies which?"; "don't worry about it" →
-record as an accepted deviation with the reason; "fix it all" → cleanup is roadmap work with a
-cost, ask which items block work; "don't remember why" → check `git blame` on the odd one out;
-silence → ask once more, then `{{TBD: two competing patterns, see known-issues.md}}`. Challenge,
-then accept their call.
+an accepted deviation with the reason; "fix it all" → roadmap work with a cost, ask which items
+block work; "don't remember why" → `git blame` the odd one out; silence → ask once more, then
+`{{TBD: two competing patterns, see known-issues.md}}`. Challenge, then accept their call.
 
-A resolution lands in two places, sometimes three: the **rule** (standards, ui/rules or
-architecture, stated without hedging), the **deviations** with file names (`known-issues.md`),
-and the **cleanup** only if they want it scheduled (noted for `plan-roadmap`).
+A resolution lands in two places, sometimes three: the **rule** (constitution, standards,
+ui/rules or architecture, stated without hedging), the **deviations** with file names
+(`known-issues.md`), and the **cleanup** only if they want it scheduled (for `plan-roadmap`).
 
 ### Questions only the developer can answer
 
@@ -63,15 +62,16 @@ the future · what must never break, and any incident behind it.
 ## Phases
 
 ```
-Phase 0  Scope and recon         agree what "the project" is; harvest prior docs; orientation gate
+Phase 0  Scope and recon         agree what "the project" is; inventory every instruction source
 Phase 1  Product                 context/overview.md
-Phase 2  Architecture as built   context/architecture.md
+Phase 2  Architecture as built   constitution.md Stack and Structure, context/architecture.md
 Phase 3  Contracts               context/contracts.md (multi-surface only)
 Phase 4  Design as built         context/ui/tokens.md, rules.md, registry.md, copy.md (UI only)
          or automations as built  context/automations.md (automation only)
-Phase 5  Standards as practised  context/standards.md, security.md, libraries.md
+Phase 5  Standards as practised  constitution.md rules; standards.md, security.md, libraries.md
 Phase 6  Debt                    context/known-issues.md
-Phase 7  Verification            re-ground citations, contradiction sweep, coverage
+Phase 7  Constitution            Boundaries, Inherited rules, check, lock (G0)
+Phase 8  Verification            re-ground citations, contradiction sweep, coverage, inventory 100%
 ```
 
 Template GUIDANCE lines number phases for new projects; follow these numbers instead.
@@ -86,9 +86,10 @@ Template GUIDANCE lines number phases for new projects; follow these numbers ins
    and data layer in full; one sample per component cluster. Over 600 or a monorepo: narrow to
    one package first, or label the result shallow. Never read lockfile bodies, dependencies,
    build output or generated clients.
-3. **Harvest prior docs** as developer statements to verify, not facts: README, `docs/`, ADRs,
-   every instruction file found in SKILL.md step 1, lint/format/type/CI config, API specs,
-   Storybook, tests, `TODO`/`FIXME`.
+3. **Inventory the instruction sources**: [inventory.md](inventory.md) steps 1 and 2. Their
+   rules and the other prior docs (README, `docs/`, lint/format/type/CI config, API specs,
+   Storybook, tests, `TODO`/`FIXME`) are statements to verify, not facts. A team rule the code
+   follows is a confirmed convention: link it, don't re-ask it.
 4. **Read outside in:** manifest and scripts → lockfile versions → README → `.env.example` →
    entry points → routes or commands → data layer → shared `lib/` → one feature end to end →
    tests → `git log --oneline -50`.
@@ -106,13 +107,14 @@ ask; don't pick.
 
 ### Phase 2: Architecture as built → `architecture.md`
 
-Stack rows from manifests with **lockfile versions**; flag declared-but-unused and
-used-but-undeclared dependencies. Real folder tree, then "intended or sediment?". Boundaries from
+`constitution.md` → Stack from manifests with **lockfile versions**; flag declared-but-unused and
+used-but-undeclared. Real folder tree in `architecture.md`, then "intended or sediment?"; each
+intended top-level folder gets a Structure row in the constitution (owns, never). Boundaries from
 the actual import graph, each ruled intended or not; violations of intended ones are debt. One
-traced operation per kind (mutation, background job, external call). Schema vs app types: drift
-is a finding. Where the auth check happens and what bypasses it. Canonical snippets copied from
-named files. Invariants from defensive patterns plus "what would scare you if it broke?". An
-invariant the code violates stays an invariant; the violation goes to `known-issues.md`.
+traced operation per kind (mutation, background job, external call). Schema vs app types: drift is
+a finding. Where the auth check happens and what bypasses it. Canonical snippets copied from named
+files. Invariants from defensive patterns plus "what would scare you if it broke?". An invariant
+the code violates stays an invariant; the violation goes to `known-issues.md`.
 
 From the lockfile stack, read [catalog.md](catalog.md) and recommend as it says. The motion library
 found becomes the invariant "Motion uses <library> only"; two found is an inconsistency that ends
@@ -137,14 +139,12 @@ goes to `known-issues.md`.
    clean. Else a theme config, CSS variables or token JSON is the source. Else count every
    colour, spacing, radius and font size in the components and present the histogram for a
    ruling; collapsed values are cleanup.
-2. `rules.md` from what components do, each with a verdict; Do Nots earned from the deviations
-   found.
+2. `rules.md` from what components do, each with a verdict; Do Nots from the deviations found.
 3. `registry.md` starts **full**: every component with path, purpose, variants that matter,
    where used. Flag duplicates (which is canonical?), orphans and copy-pasted one-offs. This is
    what stops a build agent rebuilding what exists.
 4. Several surfaces rendering one brand: ask first whether they are meant to look like one
    product; extract per surface, then diff; near-matches (`#F5F5F5` / `#F4F4F5`) are drift.
-
 5. The site copy, `copy.md`: [site-copy.md](site-copy.md).
 
 An automation project has no UI phase: its Phase 4 is `automations.md`, from the exports, prompts
@@ -152,11 +152,14 @@ and agent config, following [automations.md](automations.md).
 
 ### Phase 5: Standards as practised
 
+- `constitution.md`: Commands from the scripts that exist; Testing from the test setup actually
+  present (framework, paths, command, what has tests today); Errors and API format from the
+  error shape the code returns; Git from `git log -30`, branch names and CI.
 - `standards.md`: enforced rules first (formatter, linter, type strictness, CI), written verbatim.
   Then unenforced conventions with counts ("18 of 21 modules use named exports"), each with a
-  verdict. Approved dependencies from the manifest, each marked keep / on the way out / don't
-  add more like this. Testing section from the test setup actually present. Automations section
-  from the exports and prompts found (automation projects; any other kind deletes it).
+  verdict. Test Conventions from the existing tests. Approved dependencies from the manifest,
+  each marked keep / on the way out / don't add more like this. Automations section from the
+  exports and prompts found (automation projects; any other kind deletes it).
 - `security.md`: audit against the security rules and fill Project mapping from evidence
   (mechanism, `path`, `done` / `partial` / `todo` / `n/a — reason`). First: client-side or
   committed secrets (1–3), tables without RLS (4), endpoints with no server-side auth (6), raw
@@ -177,13 +180,21 @@ security gaps (a leaked secret or user data without RLS is a `blocker`), unteste
 TODOs worth keeping, and "the part I hate touching". Each: what, `path:line`, why it matters,
 suggested fix, severity. Fix nothing.
 
-### Phase 7: Verification
+### Phase 7: Constitution
+
+Follow `/pantoo:write-constitution` steps 1 to 3, from what Phases 2 and 5 wrote. Inherited
+rules come from the inventory ([inventory.md](inventory.md) step 3): conflicts and overlapping
+team skills are asked here. Boundaries also take `architecture.md`'s invariants and the paths
+`security.md` maps as high-risk. End with the lock (G0), recommending yes; a no leaves `Draft`.
+
+### Phase 8: Verification
 
 A retrofit's risk is confident fiction. Re-open every `path:line` you cited. Re-run the searches
 behind inferred claims. Check that every inference got a verdict and every inconsistency reached
 a decision ("varies" is unfinished). Check against the code: every route, component, dependency
 and entity named exists. Multi-surface: dry-run one propagation checklist end to end. Fill
-"Coverage of This Review" in `known-issues.md`, anchored to the commit SHA and branch.
+"Coverage of This Review" in `known-issues.md`, anchored to the commit SHA and branch. Record every
+source ([inventory.md](inventory.md) step 4) until no `not recorded:` line is left.
 
 Then tell the developer: what's safe to trust, what's TBD and what would resolve it, the top
 debt items with your severity read, and the three decisions to revisit before new work.

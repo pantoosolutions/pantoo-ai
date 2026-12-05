@@ -13,7 +13,7 @@ import { sourceChecks } from './sources.js';
 import { git } from './spawn.js';
 import { MIN_NODE, nodeAtLeast } from './node-version.js';
 import { staleProjects } from './project-plugins.js';
-import { PLACEHOLDER } from '../../plugin/skills/start-project/scripts/state.mjs';
+import { PLACEHOLDER, constitutionStatus, sourcesState } from '../../plugin/skills/start-project/scripts/state.mjs';
 import { COMPANIONS, TOOLS, designMissing, readHolds, skillState, stateRow, toolState } from './third-party.js';
 
 const V1_SKILLS = ['architect', 'remember', 'recover', 'review', 'imprint', 'find-docs'];
@@ -351,10 +351,21 @@ export function projectChecks(dir, prof) {
   }
   if (fs.existsSync(path.join(dir, 'memory.md'))) add('warn', 'memory.md', 'v1 session file; save-session uses context/session.md');
 
-  // roadmap.md is plan-roadmap's, not the intake's.
-  const files = Object.keys(MANIFEST.files).filter((rel) => rel.endsWith('.md') && rel !== 'context/roadmap.md' && fs.existsSync(path.join(dir, rel)));
+  // roadmap.md is plan-roadmap's, not the intake's; specs/_template/ is the kit's.
+  const files = Object.keys(MANIFEST.files).filter((rel) => rel.endsWith('.md') && rel !== 'context/roadmap.md' && !rel.includes('/_template/') && fs.existsSync(path.join(dir, rel)));
   const open = files.filter((rel) => placeholders(fs.readFileSync(path.join(dir, rel), 'utf8')) > 0);
   add(open.length ? 'warn' : 'ok', 'intake', open.length ? `placeholders left in ${open.length} file(s); run /pantoo:start-project` : 'complete');
+
+  // Same rules as start-project's state script: every instruction source is in the inventory,
+  // and a team file that changed since the intake read it gets read again.
+  if (owed) {
+    const src = sourcesState(dir, project);
+    const stale = [...src.changed, ...src.removed.map((rel) => `${rel} (removed)`)];
+    if (stale.length) add('warn', 'inherited files', `${plain(stale.join(', '), 200)} changed since the intake read them; run /pantoo:start-project to re-read`);
+    if (src.unrecorded.length) add('warn', 'instruction sources', `${plain(src.unrecorded.join(', '), 200)} not in the inventory; run /pantoo:start-project`);
+    const constitution = constitutionStatus(dir);
+    add(constitution.startsWith('Locked') ? 'ok' : 'warn', 'constitution', constitution.startsWith('Locked') ? constitution : `${constitution}; run /pantoo:write-constitution`);
+  }
 
   const security = readIfExists(path.join(dir, SECURITY));
   if (security !== null) {

@@ -33,7 +33,8 @@ evidence; ask only what evidence can't settle.
 - **Inherited rules:** every instruction file the team owns: `CLAUDE.md` and `AGENTS.md` the
   kit didn't write, `.claude/rules/`, `.claude/skills/`, `.claude/agents/`, `.cursor/rules/`,
   copilot instructions, `CONTRIBUTING.md`, ADR folders, `.coda/`. One row each. Link; never
-  copy, move or edit it.
+  copy, move or edit it. The inventory (`.pantoo.json` → `inherited`, rows with owner `team`)
+  lists them once start-project has run; a team file it misses goes back to start-project.
 
 One line per rule. Detail that needs examples stays in `standards.md` or `security.md`; the line
 points there.

@@ -31,8 +31,23 @@ test('new project: spine, UI files, settings, gitignore', () => {
   assert.match(read(dir, '.gitignore'), /^\.taste-skill\/$/m);
   assert.match(read(dir, '.gitignore'), /^\.env\*\n!\.env\.example$/m);
   assert.equal(JSON.parse(read(dir, '.pantoo.json')).layout, 3);
+  assert.deepEqual(Object.entries(JSON.parse(read(dir, '.pantoo.json')).inherited).map(([rel, e]) => `${rel} ${e.owner}`), ['AGENTS.md kit', 'CLAUDE.md kit']);
   assert.match(read(dir, '.gitattributes'), /^\* text=auto eol=lf$/m);
   assert.match(read(dir, '.gitattributes'), /^\*\.png binary$/m);
+});
+
+test('a v2 context is left for migration, with its CLAUDE.md and AGENTS.md', () => {
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, 'context'));
+  fs.writeFileSync(path.join(dir, 'context/roadmap.md'), '# Roadmap\n');
+  fs.writeFileSync(path.join(dir, 'AGENTS.md'), 'team\n');
+  scaffold(dir, base);
+  assert.ok(!fs.existsSync(path.join(dir, 'context/constitution.md')));
+  const record = JSON.parse(read(dir, '.pantoo.json'));
+  assert.equal(record.layout, 2);
+  assert.equal(record.inherited, undefined);
+  assert.equal(read(dir, 'AGENTS.md'), 'team\n');
+  assert.ok(!fs.existsSync(path.join(dir, 'CLAUDE.md')));
 });
 
 test('backend project drops UI files and the Design section', () => {

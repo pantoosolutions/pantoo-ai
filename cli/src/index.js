@@ -158,8 +158,11 @@ async function runNew(values, run) {
   };
   if (!values.yes && process.stdin.isTTY) {
     p.intro(`pantoo-ai new: ${dir}`);
-    if (found.v1.length) p.note('A v1 context/ is here. It is left as is; /pantoo:start-project migrates it.');
-    if (found.other.length) p.note(`Found ${found.other.join(', ')}. Nothing is overwritten; start-project folds them in.`);
+    if (found.v1.length || found.v2) p.note(`A v${found.v2 ? 2 : 1} context/ is here. It is left as is; /pantoo:start-project migrates it.`);
+    if (found.other.length) {
+      const some = found.other.length > 6 ? `${found.other.slice(0, 6).join(', ')} and ${found.other.length - 6} more` : found.other.join(', ');
+      p.note(`Found ${some}. Nothing is moved or overwritten; start-project lists each one and asks whose it is.`);
+    }
     const answers = await p.group(
       {
         kind: () => p.select({ message: 'Project type', initialValue: choices.kind, options: Object.entries(KINDS).map(([value, k]) => ({ value, label: k.label })) }),

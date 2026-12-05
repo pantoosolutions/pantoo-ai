@@ -9,13 +9,14 @@ they haven't noticed they need to make. A good intake leaves the idea clearer th
 - **No stack assumptions.** Ask; offer options with trade-offs; never default silently.
 
 ```
-Phase 0  Orientation           the idea in one sentence, confirmed
+Phase 0  Orientation           the idea in one sentence, confirmed; instruction sources, if any
 Phase 1  Product               context/overview.md
 Phase 2  Design (UI only)      context/ui/tokens.md, context/ui/rules.md, context/copy.md
          or Automations         context/automations.md (automation only)
-Phase 3  Architecture          context/architecture.md
-Phase 4  Standards             context/standards.md, context/security.md, context/libraries.md
-Phase 5  Review                read everything back
+Phase 3  Architecture          constitution.md Stack and Structure, context/architecture.md
+Phase 4  Standards             constitution.md rules; standards.md, security.md, libraries.md
+Phase 5  Constitution          Boundaries, Inherited rules, check, lock (G0)
+Phase 6  Review                read everything back
 ```
 
 The roadmap is not part of the intake: `plan-roadmap` writes it next.
@@ -25,6 +26,10 @@ The roadmap is not part of the intake: `plan-roadmap` writes it next.
 Ask: what is it and who is it for; the one thing a user must be able to do; the pain it removes;
 what it resembles and how it differs; what "v1 works" looks like. Reflect it back in one sentence
 of your own and get a "yes, that's it". That sentence anchors every later phase.
+
+The state script lists instruction sources already here (a team's `CLAUDE.md`, rules, skills, a
+template repo's `CONTRIBUTING.md`): inventory them now, [inventory.md](inventory.md) steps 1 and
+2, so the phases don't re-ask what they settle. None: skip.
 
 ## Phase 1: Product → `overview.md`
 
@@ -62,14 +67,15 @@ safe areas, system type sizes) unless `DESIGN.md` says otherwise; record that in
 No UI phase. Fill `automations.md` instead: [automations.md](automations.md). Phase 3 then picks the
 runtime that fits the steps recorded here, not the other way round.
 
-## Phase 3: Architecture → `architecture.md`
+## Phase 3: Architecture → `architecture.md`, constitution Stack and Structure
 
 Layer by layer, with options and trade-offs: platform and shape, language and framework,
 backend / data / auth / storage, third-party services, styling (must fit Phase 2's mechanism).
-Then folder structure (concrete, only real folders), system boundaries (what each folder owns
-and may not do), data flow for the main operations, data model tied to Phase 1's core data, auth
-model, and **invariants**: flat, checkable rules ("every query is scoped to the current user").
-Ask what would scare them if it silently broke; each answer is an invariant.
+The stack goes in `constitution.md` → Stack, each row with its major version. Then folder
+structure: the full tree in `architecture.md`, and each top-level folder's row (owns, never) in the
+constitution's Structure. Then data flow for the main operations, data model tied to Phase 1's core
+data, auth model, and **invariants**: flat, checkable rules ("every query is scoped to the current
+user"). Ask what would scare them if it silently broke; each answer is an invariant.
 
 A UI project picks its one motion library here, from Phase 1's motion answer, and writes it as an
 invariant. Once the stack is settled, read [catalog.md](catalog.md) and recommend its skills and
@@ -86,13 +92,15 @@ By kind, ask these too, each with a recommendation:
   where prompts and model IDs live (versioned files, one config for the IDs); where credentials
   are stored; how a run is logged and replayed. A web dashboard alongside → multi-surface.
 
-## Phase 4: Standards → `standards.md`, `security.md`, `libraries.md`
+## Phase 4: Standards → constitution rules, `standards.md`, `security.md`, `libraries.md`
 
+- `constitution.md`: Commands (the scripts the stack will have), Testing (framework, paths,
+  command, what must have a test, coverage bar), Errors and API format, Git (branching, commit
+  style, merge). Mobile: the e2e tool and how it runs on a simulator or emulator (Maestro,
+  Detox, XCUITest, Espresso), since `verify-feature` uses it; Playwright only for a web build.
 - `standards.md`: anchored to the stack, from real choices: loose types, export style, how errors
-  reach users, the bar for a new dependency, the test framework (Testing section). Mobile: the
-  e2e tool and how it runs on a simulator or emulator (Maestro, Detox, XCUITest, Espresso), since
-  `verify-feature` uses it; Playwright only for a web build. Automation: keep the Automations
-  section and fill it from Phase 3; any other kind deletes it.
+  are caught and logged, test conventions, the bar for a new dependency. Automation: keep the
+  Automations section and fill it from Phase 3; any other kind deletes it.
 - `security.md`: keep the rules as written; fill **Project mapping** with the mechanism per
   rule, `n/a — reason`, or `todo`. Five questions settle most rows: auth provider; which
   database and does the client reach it directly; any uploads; any endpoint that costs money
@@ -106,12 +114,19 @@ By kind, ask these too, each with a recommendation:
   on where to get it. Names and paths only, never a value. Mark those rows in `standards.md`'s
   env table "secret, in .pantoo.json".
 
-## Phase 5: Review
+## Phase 5: Constitution
+
+Follow `/pantoo:write-constitution` steps 1 to 3, from what Phases 3 and 4 wrote. Boundaries
+take the invariants from `architecture.md` and the high-risk rows from `security.md`; Inherited
+rules come from Phase 0's inventory ([inventory.md](inventory.md) steps 3 and 4). End with the
+lock (G0), recommending yes; a no leaves it `Draft`.
+
+## Phase 6: Review
 
 Read every file back and fix before summarising:
 
-- Routes in `overview.md` match `architecture.md`; every library in the stack has a
-  `libraries.md` section and is in the approved dependencies; stack consistent across the three.
+- Routes in `overview.md` match `architecture.md`; every library in the constitution's Stack has
+  a `libraries.md` section and is in the approved dependencies.
 - Tokens in `ui/tokens.md` match `DESIGN.md` and `ui/rules.md`.
 - Automation: every tool and credential in `automations.md` fits the stack in `architecture.md`,
   and every step that leaves the system has an approval or a Never line.
