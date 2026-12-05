@@ -1,112 +1,98 @@
 ---
 name: build-feature
-description: Builds one roadmap slice from its spec. Gates first, and stops when a load-bearing decision is still unmade; then builds, self-checks, ticks the spec's build plan and moves the roadmap. Use to build or resume a slice ("build 03", "continue the checkout slice").
-argument-hint: "[slice number or name]"
+description: Builds a feature from its approved tasks.md one task at a time. For each task it writes the code and its tests, audits itself against the spec, plan and constitution, then stops at gate G3 for ACCEPT or REJECT; an accepted task is committed and logged, a rejected one goes back with the reason. Stops for the spec when the code proves it wrong. Use to build or resume a feature ("build 003", "continue the checkout slice").
+argument-hint: "[NNN | slice number]"
 ---
 
 Recommended: Sonnet · medium; Sonnet · high for auth, payments, permissions, uploads or
-migrations. On Opus, plan the chunks and hand them to the `implementer` agent.
+migrations. On Opus, hand each task to the `implementer` agent and audit what it returns.
 
-## 1. Find the slice
+## 1. Find the feature
 
-An argument → that roadmap row. None → the roadmap's **Now**, else the first `todo`. Status `done`
-or `dropped` → say so and ask before touching it; a change to shipped work may need its own slice.
-No roadmap and a one-off request → build it against `AGENTS.md` and `standards.md` and skip every
-roadmap step.
+An argument → that feature folder (a slice number → its roadmap Spec link). None → the roadmap's
+**Now**. A slice whose spec is an older single file → `/pantoo:write-spec NN` makes its folder
+first. A one-off change too small for a feature (a copy fix, a version bump) → build it against
+the constitution with no folder; anything that changes behaviour needs a spec.
 
-Before changing anything (skip what doesn't apply, such as git outside a repo):
+Gates: the constitution says `Locked` (G0); `plan.md` and `tasks.md` say `Approved` (G2), else
+`/pantoo:plan-feature NNN`. Then, skipping what doesn't apply:
 
 - `git fetch --quiet`; behind the base branch → say pull first.
-- On `main` or `master` → offer a branch `feat/NN-<slug>` (recommended).
-- Uncommitted changes in files this slice touches → ask to commit or stash them first.
-- No project to build into (no manifest, no source) and this isn't the scaffold slice → stop:
-  the scaffold slice comes first.
+- On the base branch → offer the branch the constitution's Git section names (recommended).
+- Uncommitted changes in files a task touches → ask to commit or stash them first.
 
-## 2. Gate
+## 2. Pick the task
 
-Read the slice's spec from the top down to `## Record`; read the Record only when a constraint
-needs its reasoning.
+A task in `review` → go straight to G3 (step 5): it's waiting for a decision. Else the first
+`doing`, else the first `todo` whose dependencies are all `accepted`. Say where you are: "T4 of 9,
+phase 2: the rating endpoint". Never redo an accepted task.
 
-| Spec | Do |
-| --- | --- |
-| `Approved` | build |
-| `Assumed` | build against the assumption; carry the ratify reminder to the summary |
-| `Draft` | stop: `/pantoo:write-spec NN` to finish and approve it |
-| `Superseded by NNN` | use NNN |
-| none; Spec column says `needed` | a decision is owed: ask (below) |
-| none; Spec column blank | run the coverage test |
+Read for it: the constitution; the task; the ACs and BRs it covers and the test-plan rows it names;
+the plan's parts for its files; `known-issues.md` for the area (don't copy a listed mistake;
+don't fix an `intentional` one). UI: `DESIGN.md` and `context/ui/`, reusing registry components
+and never inventing a token; user text follows `context/copy.md`. Automation: the workflow's entry
+in `context/automations.md`, updated in the same task when its steps change. More than about
+three files to locate → a sub-agent map first, if your agent has one.
 
-**Coverage test.** Run it before any code, on an Approved spec too. List every value the slice
-must produce, store or show; each needs a named source in the spec, `architecture.md`, `DESIGN.md`
-or an existing pattern. A decision is also owed when you'd have to pick a provider, library, data
-model or cross-cutting pattern, design a whole screen with no `DESIGN.md` direction, or invent
-behaviour nobody defined. A choice that decides where a value comes from is never a local detail,
-however small it looks.
+## 3. Build it
 
-Owed → ask, recommending the first:
+Set the task `doing`. Build only its files and its checks.
 
-1. **Spec it first** → stop with `Next: /pantoo:write-spec NN: <the decision>`.
-2. **Not needed** → build.
-3. **Build now on an assumption** → first write `context/specs/NNN-slug.md` (next free number)
-   and link it from the slice's Spec cell:
+- **Tests first, from the plan:** write the task's test-plan rows as tests with the plan's
+  expected values, watch them fail, then write the code until they pass. Prototype: tests are
+  optional. A guard test you add: break what it guards once and watch it fail, then restore.
+- **Deviations:** a file the task doesn't list, a pattern the plan didn't name, a value with no
+  source. Small and inside the plan's intent (an import, a helper) → note it for the report.
+  Anything else → stop and ask.
+- **The spec is wrong** (the data model can't hold, an AC contradicts the surface, a case nobody
+  wrote) → stop before coding around it: `/pantoo:write-spec NNN` updates it, `plan-feature`
+  amends, then resume. Never hack the code to fit.
+- A migration is done when it's applied and the live schema confirmed. Replacing code includes
+  deleting the old: no callers left.
 
-   ```markdown
-   # NNN. <the decision>
+## 4. Audit it
 
-   Status: Assumed
-   Date: YYYY-MM-DD · authorized by <developer> during build-feature
-   Slice: NN <name>
+Run the checks through the `verifier` agent if your agent has one (typecheck, lint, the tests),
+else run them and keep only the failures. Then audit the task in three layers:
 
-   ## Owed decision
-   ## Assumption built on
-   ## Code area
-   ## Requirements
-   <AC seeds from the slice's Notes>
-   ```
+1. **Spec compliance (blocks):** each AC and BR the task covers, and where the code meets it.
+   Anything built that the task doesn't cover → remove it.
+2. **Tests (blocks):** the task's test-plan rows exist, run and pass. Each expected value still
+   matches the plan; an expected value changed to fit the code is a failure.
+3. **Quality (doesn't block):** the constitution's boundaries, `standards.md`, the triggered
+   `security.md` rules. Note what falls short.
 
-   That's the only spec content this skill writes. A gap found in an Approved spec goes back to
-   `write-spec`; never patch it here.
+Fix layer 1 and 2 failures; after two tries, report them as failing.
 
-## 3. Build
+## 5. Gate G3
 
-1. Roadmap: slice → `doing`, **Now** → this slice. Resume at the first unchecked Build plan task,
-   never redoing a ticked one, and say where you pick up ("3 of 7 done, resuming at the API route").
-2. Read what the tasks touch: `standards.md`, `architecture.md` (invariants), `libraries.md`, the
-   triggered rows of `security.md`, and `known-issues.md` for the area (don't copy a listed
-   mistake; don't "fix" an `intentional` one). UI: `DESIGN.md` and `context/ui/` (tokens, rules,
-   registry); reuse registry components and never invent a token. Text users read follows
-   `context/copy.md`. Automation: the workflow's entry in `context/automations.md`; a change to its
-   steps, tools, prompts or approvals updates the entry in the same commit.
-3. An unfamiliar area, or more than ~3 files to locate → the `Explore` agent returns a map (files,
-   patterns to match, helpers to reuse). Build from the map.
-4. Build in Build plan order. On Opus, give each chunk to the `implementer` agent with its exact
-   files, tasks and ACs, and review what comes back. Tick each task in the spec once it lands and
-   typechecks.
-5. While building:
-   - The spec is wrong (the data model can't hold, an AC contradicts the surface) → stop before
-     coding the deviation: `/pantoo:write-spec NN` updates it, then resume.
-   - A migration is done only when it's applied and the live schema confirmed.
-   - Replacing code includes deleting the old: no callers left, checks green.
-   - Scope is the slice. Adjacent problems go in the summary, not the diff.
-   - A workaround, or a departure from a context file → a line in the roadmap's Decisions and notes.
-6. A test you add as a guard: break what it guards once (revert the value, delete the token) and
-   watch it fail, then restore. A guard that can't fail guards nothing.
-7. Self-check through the `verifier` agent: typecheck, build, lint, and the tests that exist. Fix
-   what you broke.
+Set the task `review` and report: files changed, each AC or BR → where it's met, the test output
+(the summary lines), deviations from the plan, quality notes. Ask: ACCEPT, or REJECT with the
+reason. **Prototype:** build every task in the phase first, then one report and one decision.
 
-## 4. Close
+- **ACCEPT:** tick its checks; status `accepted`; commit it as the constitution's Git section
+  says, naming the task (`T4`), with no AI attribution: the ACCEPT is the yes to commit. Add the
+  Task log line with the short sha and deviations; update `Done` and `Now` in the header.
+- **REJECT:** add the Rejection log line, quoting the spec, plan or constitution line broken and
+  the fix asked for; status `doing`; fix it and audit again. The reason is the spec → step 3's
+  spec rule. The same task rejected twice → offer `/pantoo:diagnose-problem` or a re-plan.
 
-- Tick only what landed and passed. A half-done task stays unticked, and the summary says what's left.
-- Tier (the slice's `[tier]`, else the roadmap's): **Prototype** → offer to mark the slice `done`.
-  Any other tier → the slice stays `doing` and `verify-feature` is next. `done` is always the
-  developer's call; an Assumed spec doesn't block it.
-- Marking `done` also moves **Now** and **Next** to the next `todo` slices.
-- A UI slice that added a component → suggest `/pantoo:capture-ui`.
-- Offer a commit with a Conventional Commit subject and no AI attribution; never commit unasked.
+Then the next task. At the end of a phase, run its Checkpoint end to end and tick what passes; a
+failure becomes a rejection of the task responsible, or a new task through `plan-feature`. A
+finished phase is the place to stop: `/clear`, then `/pantoo:build-feature NNN` resumes.
+
+## 6. Close
+
+All tasks accepted:
+
+- **Prototype:** offer to mark the slice `done` in the roadmap, moving **Now** and **Next**.
+- **Beta or GA:** the slice stays `doing`; the test gate is next.
+- A UI feature that added a component → suggest `/pantoo:capture-ui`.
+- Adjacent problems noticed along the way go in the summary, not the diff.
 
 ```
-Built slice NN <name>: <what works now, in one line>.
-Next: /clear, then <by tier: /pantoo:verify-feature NN | mark done, then /pantoo:build-feature <next>>.
-Heads-up: <only if real: tasks left, an Assumed spec to ratify (/pantoo:write-spec NN), problems spotted nearby>
-Files: <spec path>, context/roadmap.md
+Built feature NNN <name>: <n> tasks accepted, <what works now in one line>.
+Next: /clear, then <Prototype: /pantoo:build-feature <next> | /pantoo:write-tests NNN>.
+Heads-up: <only if real: a failing check, a rejected task, a spec update pending>
+Files: context/specs/NNN-slug/tasks.md, context/roadmap.md
 ```
