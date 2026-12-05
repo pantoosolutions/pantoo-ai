@@ -126,6 +126,27 @@ test('a --local project: all of context travels and stays out of git', async () 
   assert.equal(gitIn(f.b, 'status', '--porcelain'), '');
 });
 
+test('a --local layout 3 project: the constitution and every feature folder travel, past 200 files', async () => {
+  const f = fixture({ local: true });
+  put(path.join(f.a, '.pantoo.json'), JSON.stringify({ layout: 3, name: 'demo', kind: 'backend', ui: false, local: true }));
+  put(path.join(f.a, 'context', 'constitution.md'), '# Constitution: demo\n\nStatus: Locked v1\n');
+  for (const name of ['spec', 'plan', 'tasks']) put(path.join(f.a, 'context', 'specs', '_template', `${name}.md`), `# ${name}\n`);
+  const features = Array.from({ length: 45 }, (_, i) => `${String(i + 1).padStart(3, '0')}-feature`);
+  for (const id of features) {
+    for (const name of ['spec', 'plan', 'tasks']) put(path.join(f.a, 'context', 'specs', id, `${name}.md`), `# ${id} ${name}\n`);
+    for (const kind of ['verify', 'review']) put(path.join(f.a, 'context', 'reviews', `${id}-${kind}.md`), `${kind}\n`);
+  }
+  const r = exp(f);
+  const paths = r.manifest.files.map((x) => x.path);
+  assert.ok(paths.length > 200, `${paths.length} files`);
+  await imp(f);
+  for (const rel of ['context/constitution.md', 'context/specs/_template/tasks.md', 'context/specs/045-feature/plan.md', 'context/reviews/045-feature-review.md']) {
+    assert.equal(read(path.join(f.b, rel)), read(path.join(f.a, rel)), rel);
+  }
+  assert.equal(JSON.parse(read(path.join(f.b, '.pantoo.json'))).layout, 3);
+  assert.equal(gitIn(f.b, 'status', '--porcelain'), '');
+});
+
 test('import stops on a missing HEAD, another remote or branch, and changes nothing', async () => {
   const f = fixture();
   exp(f);

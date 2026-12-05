@@ -29,7 +29,9 @@ export const maySecret = (rel, declared = []) => {
   const name = rel.replace(/\.bak-[^/]*$/, '').toLowerCase();
   return SECRET_NAME.test(name) || declared.some((d) => name === d.toLowerCase() || name.startsWith(`${d.toLowerCase()}/`));
 };
-export const CAPS = { files: 200, size: 5 * 1024 * 1024, total: 20 * 1024 * 1024 };
+// A layout 3 feature is about 5 files (spec, plan, tasks, verify and review), so a long project
+// passes 200; the size caps still stop a runaway folder.
+export const CAPS = { files: 1000, size: 5 * 1024 * 1024, total: 20 * 1024 * 1024 };
 const PERMISSION_LISTS = ['allow', 'deny', 'ask'];
 const SECRET_RULE = /bearer\s|ghp_|gho_|github_pat_|sk-[a-z0-9]|xox[abp]-|AKIA[0-9A-Z]{16}/i;
 // A long run of token characters. `/` would make every long path one, so a run that holds `/`
