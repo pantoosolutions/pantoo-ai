@@ -1,109 +1,110 @@
 ---
 name: write-spec
-description: Settles one load-bearing decision for a slice (a provider, data model, screen, behaviour or pattern) through a short interview and writes it to context/specs/NNN-name.md, with acceptance criteria and a build plan, ending at an approval gate. Also updates or supersedes a spec, and ratifies an Assumed one. Use before building a slice whose Spec column says needed, or when build-feature stops at its gate.
-argument-hint: "<slice number | the decision>"
+description: Writes a feature's spec.md (what and why only: problem, users, success metrics, user stories with AC-n, Given/When/Then business rules, NFRs, abuse cases, data, surface, out of scope, decision log) in context/specs/NNN-slug/, through a clarify loop and a final validation, ending at gate G1. Also updates an approved spec when the code proves it incomplete, and ratifies an older Assumed spec. Use before planning a slice, or when a build or drift check finds the spec is wrong.
+argument-hint: "<slice number | feature | NNN to update>"
 ---
 
-Recommended: Opus · high. Every later session builds from the spec, so a weak one spreads.
+Recommended: Opus · high. Every later file is built from the spec, so a gap here spreads.
 
-Writes no code. Writes the spec and, once it's approved, the few lines the decision changes in other
-context files (step 6).
+Writes `spec.md` and, on approval, a few roadmap lines. No libraries, files or code: the how is
+`plan-feature`'s.
 
-## 1. Find the decision
+## 1. Find the feature
 
-- A slice number or name → that roadmap row; its Notes seed the requirements. A decision → the
-  slice it belongs to, if any. No argument → the first `todo` slice whose Spec says `needed`;
-  none → ask what to decide.
-- List `context/specs/`: title lines first, then the first 15 lines of any that look related.
-  - An `Assumed` spec on this topic → **ratify** (step 7).
-  - A clear overlap → ask: update it in place, supersede it, or write a new one alongside
-    (recommend by how much they overlap).
-- Read what the decision touches: `architecture.md` (stack, invariants), `standards.md`,
-  `libraries.md`, the matching rows of `security.md` → When to check, `known-issues.md` for the
-  area, and for UI `DESIGN.md` and `context/ui/`. Build on what the project already uses; a new
-  tool needs a reason the existing one can't serve.
-- `git fetch --quiet`; behind the base branch → say pull first (a teammate may have specced this).
+- **Gate G0:** `context/constitution.md` must say `Locked`. Draft or missing → stop:
+  `/pantoo:write-constitution`.
+- A slice number or name → its roadmap row; the Notes seed the stories. No argument → the first
+  `todo` slice without a spec. A number with a folder already → **Update** (step 6).
+- List `context/specs/`: folders `NNN-slug/` and older single files `NNN-name.md`. Read the title
+  and Status of each that looks related. An older spec on the same topic holds decisions already
+  made: carry them as DEC entries citing it. An older `Assumed` spec → **Ratify** (step 7).
+- Read what the feature touches: `overview.md` (users, scope), the constitution, `architecture.md`
+  (data model, invariants), `security.md` → When to check, `known-issues.md` for the area.
+- `git fetch --quiet`; behind the base branch → say pull first (a teammate may have specced it).
 
-## 2. Interview
+## 2. First draft
 
-Sort every question. **Infer** what the context files and code already say; never ask it. **Ask**
-what only the developer knows: business rules, preferences, compliance. **Recommend** what
-expertise settles (which library, which pattern), with a one-line why and the runner-up.
+New folder `context/specs/NNN-slug/`: the next free number across folders and files (three
+digits), a kebab-case slug of five words or fewer. Re-list right before creating; never reuse a
+number. Copy `context/specs/_template/spec.md` (missing: the kit's
+`${CLAUDE_PLUGIN_ROOT}/templates/context/specs/_template/spec.md`).
 
-Generate the questions for this decision; there is no fixed list. Cover what applies:
+Fill every section you can from the slice and the context files. What they don't settle is a
+`TBD: <what decides it>`. Keep only the sections that apply. Abuse cases are required when the
+feature touches auth, payments, personal data, uploads or AI calls: propose them yourself (another
+user's ID, a replayed request, a price or quota bypass, two requests at once, an injected prompt),
+each stopped by an AC or a BR.
 
-1. **Requirements:** user stories, then acceptance criteria `AC-1…`, each observable and checkable
-   on its own, including the failure and edge cases that matter. Confirm the list.
-2. **Data:** entities, fields, relationships, constraints, state transitions. Present it in parts,
-   never as one accept-all block.
-3. **Surface:** endpoints (inputs, outputs, auth, errors) or screens (sections; loading, empty,
-   error and populated states).
-4. **Tools:** provider and library picks. Ask the `docs-researcher` agent for current APIs and
-   versions; don't fill gaps from memory.
-5. **Security and edges:** who reads and writes what; how each triggered `security.md` rule is met.
-   A slice that touches auth, payments, personal data, uploads or AI calls gets **abuse cases**:
-   how a user, a stranger or a script would misuse it (another user's ID, a replayed request, a
-   price or quota bypass, two requests at once, an injected prompt). Propose them yourself; each
-   one gets an AC that stops it.
-6. **Value sourcing:** list every value the criteria need produced, stored or shown, and name where
-   each comes from: an input, a column, a derivation, another spec. A value with no source is an
-   open decision. Ask it now.
+## 3. Clarify loop
 
-One topic at a time, up to four questions a batch, each with your recommended answer. Anything left
-unanswered is `{{TBD: what blocks it}}`; a TBD in a load-bearing part blocks approval.
+Find what two builders would read differently, and ask. One category at a time, up to four
+questions a batch:
 
-## 3. Write
+1. **Data and integrity:** required fields, uniqueness, limits, what happens to related data.
+2. **Behaviour and errors:** empty, failure and edge cases; what the user sees.
+3. **Performance and limits:** sizes, speed, rate, volume the feature must handle.
+4. **Security and privacy:** who reads and writes what; what's logged; what's kept.
+5. **Scope edges:** what's in, what's explicitly out.
 
-`context/specs/NNN-slug.md`: the next free number (three digits), a kebab-case slug of five words
-or fewer. Re-list the folder right before writing; never overwrite a spec. Follow
-[references/spec-template.md](references/spec-template.md), keeping only the sections that apply,
-and order the Build plan by the roadmap's Principle.
+Each question says why it matters (what breaks if it's left open), gives the two readings as a
+concrete example, and recommends an answer. Write each answer into the spec at once: a rule
+becomes a BR with real values, an outcome an AC. A choice between real options gets a DEC entry.
+When the developer names a library or a table, that's the how: keep it as a DEC entry marked
+`for the plan`, unless it's a product constraint.
 
-## 4. Check it yourself
+Stop when no category has a question left that changes what gets built.
 
-- Every AC has a Build plan task; every task names its ACs.
-- Every abuse case names the AC that stops it.
-- Every value the criteria need has a named source.
-- Consequences include the negatives.
-- At Beta or GA (the slice's `[tier]`, else the roadmap's), offer a read-only check on a different
-  model (an Agent with `model: sonnet` when you're on Opus) that hunts for unsourced values and
-  decisions a builder would have to invent. Recommend it at GA. Ask it on its own and run it
-  before the approval gate, never in the same question as approval. Bring each gap it finds to
-  the developer with a recommended fix.
+## 4. Final validation
 
-## 5. Approval gate
+Check, and fix or ask about each failure:
 
-Show the Summary, the acceptance criteria and the Build plan. Ask: approve, or change something.
-Edit and ask again until approved, then set `Status: Approved`. Stopped before approval, the spec
-stays `Draft`, and `build-feature` won't build from it.
+- Every AC is observable and passes or fails on its own. Every story has an AC for its failure case.
+- Every BR is Given/When/Then with concrete values, never "valid" or "reasonable".
+- Every story reaches a Surface row; every Surface row serves a story.
+- Every abuse case names the AC or BR that stops it. Success metrics have a number or a check.
+- Nothing contradicts the constitution. A surface that needs something its Stack lacks is a
+  flag for `plan-feature`, noted in the decision log.
+- **Could a builder start without assuming anything?** List what they'd have to assume. Each is
+  a question now, or a `TBD`. A `TBD` the build needs blocks approval.
 
-## 6. On approval, record it
+At Beta or GA (the slice's `[tier]`, else the roadmap's), offer a read by a sub-agent on a
+different model if your agent can run one, briefed to list the assumptions a builder would make.
+Recommend it at GA. Ask it on its own, never with the approval.
 
-Add lines; never rewrite prose.
+## 5. Gate G1
 
-- Roadmap: the slice's Spec cell → a link to the spec; its Notes → the done-when outcomes the
-  decision settled, replacing any "decide X" wording; a line at the top of Decisions and notes,
-  `YYYY-MM-DD · slice NN · <decision> (spec NNN)`.
-- `architecture.md`: a new stack choice or invariant. `standards.md`: a new dependency in the
-  approved list. `libraries.md`: a section for a new library, from the `docs-researcher` answer.
-- Supersede: the old spec's status → `Superseded by NNN`.
+**Prototype:** skip the gate. The spec stays `Draft`; `plan-feature` approves spec, plan and
+tasks together. Otherwise show the Problem, the stories with their ACs, the business rules and
+Out of scope, and ask: approve, or change something. Edit and ask again until approved:
+`Status: Approved YYYY-MM-DD · <git user.name>`.
 
-## 7. Ratify an Assumed spec
+On approval, add lines; never rewrite prose:
 
-Read its Owed decision, Assumption built on and Code area, then run the interview anchored to what
-was built.
+- Roadmap: the slice's Spec cell → a link to the folder; its Notes → the done-when outcomes; at
+  the top of Decisions and notes, `YYYY-MM-DD · slice NN · spec NNN approved`.
+- An older spec this one replaces: its status → `Superseded by NNN`.
 
-- The assumption holds → write the full spec around it; status `Approved`.
-- It was wrong → write a new spec, mark the assumed one `Superseded by NNN`, and say plainly that
-  the code built on it must be redone (`/pantoo:build-feature NN`).
+## 6. Update
 
-Never leave a ratified spec `Assumed`.
+The code or a drift check showed the spec is incomplete or wrong. The spec changes first, then the
+plan, then the code.
+
+1. Show the gap and the change it needs (a new AC or BR, a changed rule). Ask to confirm.
+2. Edit only those parts; add a DEC entry with the date and the reason (`drift: <what>`).
+3. A non-Prototype spec goes through G1 again for the changed parts.
+4. Next is `/pantoo:plan-feature NNN` to amend the plan and add tasks. Never patch code here.
+
+## 7. Ratify an older Assumed spec
+
+Read its Owed decision, Assumption built on and Code area, then run steps 2–5 anchored to what was
+built. The new folder supersedes it either way. The assumption was wrong → say plainly that the
+code built on it must be redone, and the plan's tasks will include that.
 
 ## Finish
 
 ```
-Spec NNN <approved | updated | ratified | supersedes NNN>: <the decision in one line>.
-Next: /clear, then /pantoo:build-feature NN.
-Heads-up: <only if real: a TBD left, a gap the check raised, code to redo>
-File: context/specs/NNN-slug.md
+Spec NNN <approved | drafted for Prototype | updated | ratifies NNN>: <the feature in one line>.
+Next: /clear, then /pantoo:plan-feature NNN.
+Heads-up: <only if real: a TBD left, a constitution flag, code to redo>
+File: context/specs/NNN-slug/spec.md
 ```
