@@ -87,3 +87,51 @@ test('a shadcn project still on ui-styling is pointed at the official shadcn ski
   const [row] = note(projectChecks(dir, prof));
   assert.equal(row.level, 'warn');
 });
+
+const backend = { name: 'demo', kind: 'backend', ui: false, existing: false, multiSurface: false, local: false, share: false };
+const CONTEXT_ROWS = ['constitution', 'inherited files', 'instruction sources'];
+const v2 = () => {
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, 'context', 'specs'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'context', 'roadmap.md'), '# Roadmap\n');
+  fs.writeFileSync(path.join(dir, 'context', 'specs', '001-login.md'), '# Login\n');
+  fs.writeFileSync(path.join(dir, 'AGENTS.md'), 'team rules\n');
+  scaffold(dir, backend);
+  return dir;
+};
+
+test('a v2 project gets the layout warning, and no layout 3 checks', () => {
+  const dir = v2();
+  const checks = projectChecks(dir, profile(tmp()));
+  const layout = checks.find((c) => c.what === 'context layout');
+  assert.equal(layout.level, 'warn');
+  assert.equal(layout.note, 'v2, the kit writes v3; run /pantoo:start-project to migrate');
+  assert.deepEqual(checks.filter((c) => CONTEXT_ROWS.includes(c.what)), []);
+});
+
+test('mid-migration (layout 2 with a constitution) gets the layout warning only', () => {
+  const dir = v2();
+  fs.writeFileSync(path.join(dir, 'context', 'constitution.md'), '# Constitution: demo\n\nStatus: Draft\n');
+  const checks = projectChecks(dir, profile(tmp()));
+  assert.match(checks.find((c) => c.what === 'context layout').note, /^v2, the kit writes v3/);
+  assert.deepEqual(checks.filter((c) => CONTEXT_ROWS.includes(c.what)), []);
+});
+
+test('a finished layout 3 project passes the context checks', () => {
+  const dir = tmp();
+  scaffold(dir, backend);
+  for (const rel of fs.readdirSync(dir, { recursive: true })) {
+    const file = path.join(dir, rel);
+    if (!rel.endsWith('.md') || rel.includes('_template') || !fs.statSync(file).isFile()) continue;
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\{\{[^{}\n]*\}\}/g, 'filled'));
+  }
+  const constitution = path.join(dir, 'context', 'constitution.md');
+  fs.writeFileSync(constitution, fs.readFileSync(constitution, 'utf8').replace(/^Status: Draft$/m, 'Status: Locked v1 · 2026-12-05 · dev'));
+  const checks = projectChecks(dir, profile(tmp()));
+  const row = (what) => checks.find((c) => c.what === what);
+  assert.equal(row('context layout'), undefined);
+  assert.deepEqual(row('intake'), { level: 'ok', what: 'intake', note: 'complete' });
+  assert.deepEqual(row('constitution'), { level: 'ok', what: 'constitution', note: 'Locked v1' });
+  assert.equal(row('inherited files'), undefined);
+  assert.equal(row('instruction sources'), undefined);
+});

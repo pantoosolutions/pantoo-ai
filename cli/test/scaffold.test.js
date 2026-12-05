@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { lineEndingChecks, projectChecks } from '../src/doctor.js';
 import { profile } from '../src/paths.js';
+import { main } from '../src/index.js';
 import { MANIFEST, scaffold, templatesDir } from '../src/scaffold.js';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'pantoo-new-'));
@@ -273,4 +274,56 @@ test('a web app with components.json gets no ui-styling companion', () => {
   fs.writeFileSync(path.join(dir, 'components.json'), '{}');
   scaffold(dir, base);
   assert.ok(!JSON.parse(read(dir, '.pantoo.json')).companions.includes('ui-styling'));
+});
+
+// Runs `new` through the CLI and returns what it printed.
+const runNew = async (dir, ...flags) => {
+  const lines = [];
+  const log = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  try {
+    await main(['new', '--yes', '--dir', dir, '--kind', 'backend', '--no-companions', '--home', tmp(), ...flags], { run: () => ({ ok: true, out: '' }) });
+  } finally { console.log = log; }
+  return lines.join('\n');
+};
+const tree = (dir) => fs.readdirSync(dir, { recursive: true })
+  .filter((rel) => !rel.startsWith('.git') && fs.statSync(path.join(dir, rel)).isFile())
+  .sort().map((rel) => `${rel}\n${read(dir, rel)}`);
+
+test('local mode at layout 3: the constitution pointer is in CLAUDE.local.md, and context/ is hidden', () => {
+  const dir = tmp();
+  spawnSync('git', ['init', '-q', dir]);
+  scaffold(dir, { ...base, local: true, share: false });
+  assert.ok(!fs.existsSync(path.join(dir, 'AGENTS.md')));
+  assert.match(read(dir, 'CLAUDE.local.md'), /Read `context\/constitution\.md` first/);
+  assert.match(read(dir, 'context/constitution.md'), /^Status: Draft$/m);
+  assert.ok(fs.existsSync(path.join(dir, 'context/specs/_template/tasks.md')));
+  assert.equal(JSON.parse(read(dir, '.pantoo.json')).layout, 3);
+  assert.match(read(dir, '.git/info/exclude'), /^\/context\/$/m);
+});
+
+test('new run again on a layout 3 project changes nothing', async () => {
+  const dir = tmp();
+  spawnSync('git', ['init', '-q', dir]);
+  await runNew(dir);
+  const before = tree(dir);
+  assert.match(await runNew(dir), /Already set up \(\.pantoo\.json, layout 3\)\. Run \/pantoo:start-project/);
+  assert.deepEqual(tree(dir), before);
+});
+
+test('new --local on a v2 project keeps its context, and a rerun names the migration', async () => {
+  const dir = tmp();
+  spawnSync('git', ['init', '-q', dir]);
+  fs.mkdirSync(path.join(dir, 'context/specs'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'context/roadmap.md'), '# Roadmap\n');
+  fs.writeFileSync(path.join(dir, 'context/specs/001-login.md'), '# Login\n');
+  await runNew(dir, '--local');
+  assert.equal(read(dir, 'context/roadmap.md'), '# Roadmap\n');
+  assert.equal(read(dir, 'context/specs/001-login.md'), '# Login\n');
+  assert.ok(!fs.existsSync(path.join(dir, 'context/constitution.md')));
+  assert.equal(JSON.parse(read(dir, '.pantoo.json')).layout, 2);
+  assert.match(read(dir, '.git/info/exclude'), /^\/context\/$/m);
+  const before = tree(dir);
+  assert.match(await runNew(dir), /layout 2\)\. \/pantoo:start-project migrates it to layout 3; nothing changes until then\./);
+  assert.deepEqual(tree(dir), before);
 });
