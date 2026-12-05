@@ -1,7 +1,7 @@
 ---
 name: write-docs
-description: Writes a PR description, a changelog entry, release notes or a blameless postmortem from the real record (commits, diff, specs, reviews, and the developer's account of an incident), never from memory. Opens or updates a PR with gh only after showing the text and asking. Use before opening a PR, when releasing, after an incident, and as the last step of a GA slice.
-argument-hint: "pr | changelog | release-note | postmortem"
+description: Writes a PR description, a changelog entry, release notes, a blameless postmortem or a feature's process record (gates, decisions, rejections, findings) from the real record (commits, diff, specs, reviews, and the developer's account of an incident), never from memory. Opens or updates a PR with gh only after showing the text and asking. Use before opening a PR, when releasing, after an incident, and as the last step of a GA slice.
+argument-hint: "pr | changelog | release-note | postmortem | record [NNN]"
 ---
 
 Recommended: Sonnet · low; Sonnet · medium for a postmortem.
@@ -21,6 +21,7 @@ An argument → that type. Otherwise infer one and ask, recommending it: a branc
 | `changelog` | the merged or branch change | developers | `CHANGELOG.md`, under the unreleased section |
 | `release-note` | a tag range | end users | `docs/releases/<version>.md` |
 | `postmortem` | the incident, as told by the developer, plus the fix | the team | `docs/postmortems/<YYYY-MM-DD>-<slug>.md` |
+| `record` | one feature folder, its reports in `context/reviews/`, the constitution's Status and Amendments | the team, and later anyone asking for evidence | `context/specs/NNN-slug/record.md` |
 
 A project that already keeps these somewhere else → follow it.
 
@@ -29,8 +30,12 @@ A project that already keeps these somewhere else → follow it.
 - Base: `main` if it exists, else `master`. `git log --oneline <base>..HEAD` and
   `git diff --stat <base>...HEAD`, then read the diff itself. More than ~25 files → the `Explore`
   agent summarises it by area first.
-- The why: the slice's spec (down to `## Record`), its reviews in `context/reviews/`, and the roadmap's
-  Decisions and notes for this slice.
+- The why: the feature folder's `spec.md` and `plan.md` (an older single-file spec: down to
+  `## Record`), its reports in `context/reviews/`, and the roadmap's Decisions and notes for the
+  slice. `pr` takes Testing from the latest `-tests.md` and `-verify.md` reports.
+- `record`: the folder from the argument, else the roadmap's **Now**. Read all its files, every
+  `context/reviews/` report named for it, and `constitution.md` → Status and Amendments. A
+  slice with no folder has no record: say so and stop.
 - `release-note`: `git tag --sort=-creatordate`; the range is the last two tags. No tags → ask for the
   version and the range; never guess.
 - `postmortem`: ask for what git can't hold, in one batch: what broke, when (with timezone), who was
@@ -42,6 +47,9 @@ A project that already keeps these somewhere else → follow it.
 
 Read only the matching section of [references/templates.md](references/templates.md).
 
+- `record`: every line ends with the file or log line it came from. A gate with nothing on file
+  says "not run"; never infer a pass from the code or from a later gate. An existing `record.md`
+  is regenerated from the folder, not appended to.
 - `changelog`: match the file's existing format; Keep a Changelog only for a new file. Add, never
   rewrite released entries.
 - No mention of Claude or any AI, and no attribution line, in PR text or commits.
@@ -50,11 +58,13 @@ Read only the matching section of [references/templates.md](references/templates
 
 ## Finish
 
-GA slice and this is its last step → offer to mark it `done` and move **Now** and **Next**.
+GA slice after `pr` → offer the record (recommended): write it as `record`, in this session.
+Then, or after a `record` that closes the chain, offer to mark the slice `done` and move **Now**
+and **Next**. `record` runs on request at any tier.
 
 ```
 <Type> written: <PR #N created | PR #N updated | text below | path>.
-Next: <the obvious one: open the PR | commit the changelog | mark the slice done | share the postmortem>.
-Heads-up: <only if real: {{TBD}} facts missing from a postmortem, commits with no clear purpose>
+Next: <the obvious one: open the PR | write the record | commit the changelog or record | mark the slice done | share the postmortem>.
+Heads-up: <only if real: {{TBD}} facts missing from a postmortem, gates not run, commits with no clear purpose>
 File: <path, or "chat only">
 ```

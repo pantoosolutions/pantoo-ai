@@ -13,7 +13,7 @@ Title: a Conventional Commit subject under 70 characters (`feat(checkout): pay w
 
 ## Why
 
-<the problem or the slice; link the spec: context/specs/NNN-name.md>
+<the problem or the slice; link the feature folder: context/specs/NNN-slug/ (an older spec: its file)>
 
 ## How
 
@@ -21,7 +21,7 @@ Title: a Conventional Commit subject under 70 characters (`feat(checkout): pay w
 
 ## Testing
 
-- <what was run and what it showed: the verify report, the suite, manual steps>
+- <what was run and what it showed, from the G4 and verify reports: result, report path, manual steps>
 
 ## Risks and follow-ups
 
@@ -112,3 +112,56 @@ Blameless: systems and contributing factors, never people.
 
 Every timeline entry and cause comes from the developer's account or the record; unknowns stay
 `{{TBD}}`.
+
+## record
+
+Built only from the folder's records. Each line cites its source in parentheses; a gate with no
+record says "not run".
+
+```markdown
+# NNN. <feature>: process record
+
+Generated <YYYY-MM-DD> at `<short sha>` · tier <tier> · constitution v<N> (`Locked` <date>, <who>)
+
+## Gates
+
+| Gate | Result | Date, who | Source |
+| --- | --- | --- | --- |
+| G0 constitution locked | <v, locked or not run> | | constitution.md → Status |
+| G1 spec approved | | | spec.md → Status |
+| G2 plan and tasks approved | <and the constitution version the plan names> | | plan.md, tasks.md → Status |
+| G3 tasks accepted | <n of N> | <first to last> | tasks.md → Task log |
+| G4 tests | <PASS, WAIVED with the reason, FAIL or not run> | | <report> |
+| Verify | | | <report> |
+| Drift check | <none, or n findings, m open> | | tasks.md → Drift log |
+| Review | <verdict, reviewer model> | | <report> |
+
+## Decisions
+
+- DEC-<n> <date>: <the choice and why, in a line> (spec.md → Decision log)
+
+## Changes after approval
+
+- <date>: <plan or constitution amendment and why> (plan.md or constitution.md → Amendments)
+
+## Rejections
+
+- <date> T<n>: <the line broken and the fix asked for> (tasks.md → Rejection log)
+
+## Drift findings
+
+- <date>: <finding · class · route · open or closed> (tasks.md → Drift log)
+
+## Tests
+
+<the G4 summary: spec items, tests, breaks caught, what was owed to verify> (<report>)
+
+## Review
+
+<verdict, blockers and highs with how each ended: fixed, accepted or open> (<report>)
+
+## Open
+
+- <accepted deviations, waivers, open findings, gates not run; "none" if none>
+```
+
