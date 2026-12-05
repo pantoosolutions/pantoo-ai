@@ -99,7 +99,7 @@ Last synced.
      `Kept over <tool> <version>: <token> <ours> (source <theirs>). <reason>.`
      A difference with such a line isn't asked again until the source's value moves;
    - **skip**: asked again next sync.
-5. Lint. Re-export if `CLAUDE.md` → Design has an export command. Update `context/ui/tokens.md` if a
+5. Lint. Re-export if `AGENTS.md` → Design has an export command. Update `context/ui/tokens.md` if a
    role was added or removed. Then set Version and Last synced on every row read.
 6. Code that now drifts from `DESIGN.md` → `/pantoo:capture-ui audit`.
 

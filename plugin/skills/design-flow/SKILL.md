@@ -25,7 +25,7 @@ the same screen. With `frontend-design` also installed, taste and `DESIGN.md` st
 | `context/ui/tokens.md` | how the stack references each token; never a value | `start-project` |
 | `context/ui/rules.md` | patterns and Do Nots | `start-project` |
 | `context/ui/registry.md` | components as built | `capture-ui` |
-| `CLAUDE.md` → Design | the export command for this project | this skill |
+| `AGENTS.md` → Design (`CLAUDE.local.md` when local) | the export command for this project | this skill |
 
 Two files disagree → `DESIGN.md` wins; fix the other. A source upstream disagrees → `sync` asks.
 
@@ -97,7 +97,7 @@ iteration in the browser → `/impeccable live`.
 
 ## change-look
 
-Edit `DESIGN.md` first, lint, re-export if the stack uses an export (the command in `CLAUDE.md`), then
+Edit `DESIGN.md` first, lint, re-export if the stack uses an export (the command in `AGENTS.md`), then
 update `context/ui/tokens.md` and any registry entry whose token role changed. Code that now drifts
 from `DESIGN.md` → `/pantoo:capture-ui audit`.
 
@@ -107,5 +107,5 @@ from `DESIGN.md` → `/pantoo:capture-ui audit`.
 Design: <step done, in one line>.
 Next: <the next step from section 1, as a command>.
 Heads-up: <only if real: lint errors left, a value not in DESIGN.md, a skipped step>
-Files: <DESIGN.md | PRODUCT.md | CLAUDE.md | context/designs/README.md | none>
+Files: <DESIGN.md | PRODUCT.md | AGENTS.md | context/designs/README.md | none>
 ```

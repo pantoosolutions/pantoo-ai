@@ -64,7 +64,7 @@ relative links (`../DESIGN.md` → `../../DESIGN.md`). Links to Helpers files ou
 | --- | --- |
 | Project name, Commands | `AGENTS.md` title; Commands → `constitution.md` → Commands |
 | "Context: read before any work" | Dropped: `AGENTS.md` → Where things are covers it |
-| Design: ownership table, rules, lint and export commands | `CLAUDE.md` → the template's Design section, plus only what's specific to this project (the export command). Settings for the taste tool are dropped |
+| Design: ownership table, rules, lint and export commands | `AGENTS.md` → the template's Design section, plus only what's specific to this project (the export command). Settings for the taste tool are dropped |
 | Workflow per screen | Dropped. The skills carry the workflow: `/architect` → `write-spec`, `/imprint` → `capture-ui`, `/review` → `review-change`, `/recover` → `diagnose-problem`, `/remember` → `save-session`, progress-tracker updates → `sync-context` |
 | Models: project specifics | `CLAUDE.md` → Models for this project |
 | Compact instructions | `CLAUDE.md`, as is |
@@ -101,6 +101,7 @@ that the v3 template already holds is dropped, never the developer's.
 | — | rest of `constitution.md` | Purpose, Errors and API format, Git, Inherited rules: `/pantoo:write-constitution` step 1, Inherited rules from the inventory |
 | — | `specs/_template/`, `reviews/.gitkeep` | Copy from the templates |
 | `specs/NNN-name.md` | same | Left in place, read as older specs. Nothing converts them |
+| Kit-owned `CLAUDE.md` → Design | `AGENTS.md` → the template's Design section | Move, keeping the project's export command. Local: stays in `CLAUDE.local.md` |
 | "Where things are" in the kit's `AGENTS.md`, `CLAUDE.md` or `CLAUDE.local.md` | the v3 template's table and lead line | Keep rows the project added (`contracts.md`, `known-issues.md`, `automations.md`) |
 
 **Diff check, before calling it done:** `git diff` shows only lines removed from one file and

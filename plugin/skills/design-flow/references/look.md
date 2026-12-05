@@ -45,4 +45,4 @@ preview again. Iterate here; it's cheap now and expensive after the build starts
 
 Tailwind v4: `npx -y -p @google/design.md designmd export --format css-tailwind DESIGN.md > <styles>/theme.css`,
 imported from the main CSS file. Tailwind v3: `--format json-tailwind` into `theme.extend`. Otherwise
-`css-vars` or `dtcg`. Put the exact command in `CLAUDE.md` → Design, so `change-look` reruns it.
+`css-vars` or `dtcg`. Put the exact command in `AGENTS.md` → Design, so `change-look` reruns it.

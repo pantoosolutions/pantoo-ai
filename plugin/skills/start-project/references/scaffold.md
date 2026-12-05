@@ -9,7 +9,7 @@ Do what `npx pantoo-ai new` does, from `<kit>/templates/`:
 2. Copy each file in `manifest.json` → `files` whose rule applies: `always`; `shared` unless
    local; `local` if local; `existing` if there is code; `multi-surface`; `ui` unless the kind is
    `backend` or `automation`; `automation` for that kind. **Never overwrite a file that exists.**
-3. In the copies: replace `{{PROJECT_NAME}}`. In `CLAUDE.md` / `CLAUDE.local.md`, delete the
+3. In the copies: replace `{{PROJECT_NAME}}`. In `AGENTS.md` / `CLAUDE.local.md`, delete the
    `<!-- UI projects only … -->` line, and for `backend` and `automation` everything after it too.
 4. Not local: add `context/session.md`, `.env*` and `!.env.example` to `.gitignore`, and merge
    `templates/claude-settings.json` into `.claude/settings.json` (keep every existing key). Write

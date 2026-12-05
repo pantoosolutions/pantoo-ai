@@ -24,8 +24,9 @@ test('new project: spine, UI files, settings, gitignore', () => {
   assert.ok(!fs.existsSync(path.join(dir, 'CLAUDE.local.md')));
   assert.match(read(dir, 'AGENTS.md'), /^# demo/);
   assert.match(read(dir, 'context/constitution.md'), /^# Constitution: demo\n\nStatus: Draft$/m);
-  assert.match(read(dir, 'CLAUDE.md'), /## Design/);
-  assert.doesNotMatch(read(dir, 'CLAUDE.md'), /UI projects only/);
+  assert.match(read(dir, 'AGENTS.md'), /## Design/);
+  assert.doesNotMatch(read(dir, 'AGENTS.md'), /UI projects only/);
+  assert.doesNotMatch(read(dir, 'CLAUDE.md'), /## Design/);
   assert.equal(JSON.parse(read(dir, '.claude/settings.json')).enabledPlugins['pantoo@pantoo-ai'], true);
   assert.match(read(dir, '.gitignore'), /^context\/session\.md$/m);
   assert.match(read(dir, '.gitignore'), /^\.taste-skill\/$/m);
@@ -56,7 +57,7 @@ test('backend project drops UI files and the Design section', () => {
   assert.ok(!fs.existsSync(path.join(dir, 'context/ui')));
   assert.ok(fs.existsSync(path.join(dir, 'context/known-issues.md')));
   assert.ok(fs.existsSync(path.join(dir, 'context/contracts.md')));
-  assert.doesNotMatch(read(dir, 'CLAUDE.md'), /## Design/);
+  assert.doesNotMatch(read(dir, 'AGENTS.md'), /## Design/);
   assert.match(read(dir, 'CLAUDE.md'), /## Exceptions to global rules[\s\S]*\{\{EXCEPTIONS\}\}/);
   assert.doesNotMatch(read(dir, '.gitignore'), /taste/);
   assert.match(read(dir, 'AGENTS.md'), /known-issues\.md/);
@@ -230,7 +231,7 @@ test('mobile: UI files and the design-system companion, no automations.md', () =
   assert.ok(fs.existsSync(path.join(dir, 'context/ui/tokens.md')));
   assert.ok(fs.existsSync(path.join(dir, 'context/copy.md')));
   assert.ok(!fs.existsSync(path.join(dir, 'context/automations.md')));
-  assert.match(read(dir, 'CLAUDE.md'), /## Design/);
+  assert.match(read(dir, 'AGENTS.md'), /## Design/);
   assert.deepEqual(JSON.parse(read(dir, '.pantoo.json')).companions, ['design-system']);
 });
 
@@ -241,7 +242,7 @@ test('automation: automations.md and its AGENTS row, no UI files or companions',
   assert.match(read(dir, 'AGENTS.md'), /\| `context\/automations\.md` \|[^\n]*\n\| `context\/specs\/NNN-slug\/`/);
   assert.ok(!fs.existsSync(path.join(dir, 'context/ui')));
   assert.ok(!fs.existsSync(path.join(dir, 'context/copy.md')));
-  assert.doesNotMatch(read(dir, 'CLAUDE.md'), /## Design/);
+  assert.doesNotMatch(read(dir, 'AGENTS.md'), /## Design/);
   const record = JSON.parse(read(dir, '.pantoo.json'));
   assert.equal(record.kind, 'automation');
   assert.deepEqual(record.companions, []);

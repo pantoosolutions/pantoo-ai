@@ -44,4 +44,4 @@ set up earlier, add `.taste-skill/` to `.gitignore` (to `.git/info/exclude` in a
 project) before the first build. It also copies its own CSS and JS kit into the site: commit what
 the page loads.
 
-A line of taste settings that an older kit version left in `CLAUDE.md` → Design is ignored.
+A line of taste settings that an older kit version left in `CLAUDE.md` or `AGENTS.md` → Design is ignored.
