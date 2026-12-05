@@ -1,4 +1,5 @@
 // SessionStart hook: reminds to resume when a saved session exists.
+// Mirror: plugin/templates/AGENTS.md: "A saved session in `context/session.md` → offer"
 import fs from 'node:fs';
 import path from 'node:path';
 

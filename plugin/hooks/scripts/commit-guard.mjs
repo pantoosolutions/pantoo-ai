@@ -1,4 +1,5 @@
 // PreToolUse hook (Bash): stops AI attribution in commits, PRs and comments.
+// Mirror: plugin/templates/context/constitution.md: "Credit an AI tool in a commit, PR or code comment."
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

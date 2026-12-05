@@ -6,6 +6,8 @@
 first, Never) and the testing and git rules every change follows. While its status is `Draft`, no
 plan gets approved.
 
+A saved session in `context/session.md` → offer `/pantoo:save-session resume` before other work.
+
 ## Where things are
 
 After the constitution, read `context/roadmap.md` → Status, then whatever the task touches.
