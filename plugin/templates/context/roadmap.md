@@ -25,8 +25,8 @@
 ## Slices
 
 > 🧭 GUIDANCE: Status is one of `todo`, `doing`, `done`, `blocked`, `dropped` (rows are never
-> deleted). Spec is blank when nothing is undecided, `needed` when a load-bearing choice is still
-> open (`write-spec` runs first), then a link to the file in `context/specs/`. Notes is one line
+> deleted). Spec is `needed` for every slice that changes behaviour (`write-spec` runs first),
+> then a link to its folder in `context/specs/`; blank only with no behaviour change. Notes is one line
 > of observable done-when outcomes; a slice whose tier differs from the project's starts it with
 > the tier, e.g. `[GA]`.
 
