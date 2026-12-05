@@ -5,7 +5,7 @@ agent does and what it may touch. Builds keep to it, `review-change` checks the 
 tools and approvals, and `verify-feature` runs its test inputs. Without it, an agent's reach grows
 one tool at a time and nobody can say what it's allowed to do.
 
-When the file is missing, copy `${CLAUDE_PLUGIN_ROOT}/templates/context/automations.md` and replace
+When the file is missing, copy `<kit>/templates/context/automations.md` and replace
 `{{PROJECT_NAME}}` if present.
 
 Whether or not it was missing (the scaffold may have just copied it), `AGENTS.md`

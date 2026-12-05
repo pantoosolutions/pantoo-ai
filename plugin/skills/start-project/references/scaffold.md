@@ -1,6 +1,6 @@
 # Scaffold (only when `context/` is missing)
 
-Do what `npx pantoo-ai new` does, from `${CLAUDE_PLUGIN_ROOT}/templates/`:
+Do what `npx pantoo-ai new` does, from `<kit>/templates/`:
 
 1. Ask in one message, each with your recommended answer: project kind (`web-app`, `marketing`,
    `brand`, `pitch`, `mobile`, `backend`, `automation`); several apps sharing a schema or API (an

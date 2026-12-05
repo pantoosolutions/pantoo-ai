@@ -17,8 +17,9 @@ team owns.
 
 ## 1. Draft
 
-Missing file: start from `${CLAUDE_PLUGIN_ROOT}/templates/context/constitution.md`. Fill it from
-evidence; ask only what evidence can't settle.
+Missing file: start from `<kit>/templates/context/constitution.md`. Fill it from evidence; ask only
+what evidence can't settle.
+`<kit>` is `${CLAUDE_PLUGIN_ROOT}`, or if that's still a variable, two folders above this SKILL.md.
 
 - **Stack:** versions from the manifests and lockfiles (`package.json`, `pyproject.toml`,
   `go.mod`, …), never from memory. New project: `architecture.md` and the intake.

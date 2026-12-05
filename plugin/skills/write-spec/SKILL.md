@@ -26,8 +26,9 @@ Writes `spec.md` and, on approval, a few roadmap lines. No libraries, files or c
 
 New folder `context/specs/NNN-slug/`: the next free number across folders and files (three
 digits), a kebab-case slug of five words or fewer. Re-list right before creating; never reuse a
-number. Copy `context/specs/_template/spec.md` (missing: the kit's
-`${CLAUDE_PLUGIN_ROOT}/templates/context/specs/_template/spec.md`).
+number. Copy `context/specs/_template/spec.md` (missing: `<kit>/templates/context/specs/_template/
+spec.md`).
+`<kit>` is `${CLAUDE_PLUGIN_ROOT}`, or if that's still a variable, two folders above this SKILL.md.
 
 Fill every section you can from the slice and the context files. What they don't settle is a
 `TBD: <what decides it>`. Keep only the sections that apply. Abuse cases are required when the

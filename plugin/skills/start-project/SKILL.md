@@ -9,7 +9,8 @@ propagates into every later session.
 
 ## 1. Read the state (change nothing)
 
-`<state.mjs>` is `${CLAUDE_PLUGIN_ROOT}/skills/start-project/scripts/state.mjs`. Run
+`<kit>` is `${CLAUDE_PLUGIN_ROOT}`, or if that's still a variable, two folders above this SKILL.md.
+`<state.mjs>` is `<kit>/skills/start-project/scripts/state.mjs`. Run
 `node "<state.mjs>"` in the project root first. It prints the context layout (v3 is current), the
 constitution's status, the security rules versions, the placeholder lines, the instruction sources
 not yet in the inventory or changed since it was taken, a missing `copy.md` or `automations.md`,

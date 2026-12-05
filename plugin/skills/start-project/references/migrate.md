@@ -19,7 +19,7 @@ intake resumes on them afterwards. A v1 context goes v1 → v2 → v3 in one app
 
 ## v1 → v2 (the Helpers `context-base` layout)
 
-`${CLAUDE_PLUGIN_ROOT}/templates/manifest.json` → `v1` lists every rename.
+`<kit>/templates/manifest.json` → `v1` lists every rename.
 
 **v1 files left in a v2 context** (the state script's `v1 files left`): move only those, by the
 table below. A v1 file whose v2 file already exists merges into it, and is deleted once the merge

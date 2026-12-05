@@ -13,7 +13,8 @@ Recommended: smart · low.
   work; on the base branch, or with `uncommitted`, the working tree. Use `--name-status`: added,
   modified and deleted each matter.
 - Read `context/session.md` → **For shared context**, if it exists.
-- `<state.mjs>` is `${CLAUDE_PLUGIN_ROOT}/skills/start-project/scripts/state.mjs`. Run
+- `<kit>` is `${CLAUDE_PLUGIN_ROOT}`, or if that's still a variable, two folders above this SKILL.md.
+- `<state.mjs>` is `<kit>/skills/start-project/scripts/state.mjs`. Run
   `node "<state.mjs>"` in the project root and read its "instruction sources" lines. Flag them
   (below) even when there's nothing to sync; never re-read a source here.
 - Code and manifests are the sources. Docs, tests and lockfiles are context, not changes. Nothing
@@ -47,7 +48,7 @@ Flag, don't edit:
 - A new dependency missing from `standards.md` → Dependencies (approved list) or from `libraries.md`:
   the developer adds it, or `write-spec` if it was a real choice.
 - A new framework or motion library → its row in
-  `${CLAUDE_PLUGIN_ROOT}/skills/start-project/references/catalog.md`: name the pick and its
+  `<kit>/skills/start-project/references/catalog.md`: name the pick and its
   install command, for the developer to approve. A second motion library breaks the invariant.
 - A spec the code now contradicts → `/pantoo:check-drift NNN`, which routes it to the spec or
   the plan.

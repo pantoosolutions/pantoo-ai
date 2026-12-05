@@ -4,7 +4,7 @@ A design reaches a project one of five ways. `context/designs/README.md` → Sou
 source with its way; this file says how to read each way, how to record it, and how `sync` works.
 
 Tool facts (official MCP server, sign-in, read and write tools, export quirks, plan needed) are in
-`${CLAUDE_PLUGIN_ROOT}/design-sources.json`. Read the tool's entry before touching it. Its `checked`
+`<kit>/design-sources.json`. Read the tool's entry before touching it. Its `checked`
 date is more than six months old → say the facts may be stale, and check the tool's `docs` URL through
 `docs-researcher` before relying on a server URL or tool name.
 
@@ -28,7 +28,7 @@ one owns each token group when both define it, and write that in `DESIGN.md`'s p
 ## 2. Record it
 
 One row per source in `context/designs/README.md` → Sources (add the section from
-`${CLAUDE_PLUGIN_ROOT}/templates/context/designs/README.md` if it's missing):
+`<kit>/templates/context/designs/README.md` if it's missing):
 
 | Column | Holds |
 | --- | --- |

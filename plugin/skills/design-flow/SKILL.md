@@ -7,6 +7,8 @@ argument-hint: "[look | sync | screen <name> | review <screen> | change-look]"
 Recommended: deep · high to set the look and for the first screens; smart · medium for screens
 that reuse the registry.
 
+`<kit>` is `${CLAUDE_PLUGIN_ROOT}`, or if that's still a variable, two folders above this SKILL.md.
+
 One generator, one reviewer: **taste** shapes website pages, **impeccable** judges every screen,
 **Emil's skills** own motion (`animate` builds it, `review-animations` judges it, taste's included),
 **ui-ux-pro-max** is a reference to look things up in. App screens, a mobile app's native screens
@@ -40,7 +42,7 @@ Check, in order, and run the first step that applies (an argument names the step
 4. No `PRODUCT.md` → `/impeccable init`, telling it to take the answers from `context/overview.md` and
    ask only what's missing.
 5. No `DESIGN.md` → **look**. `context/designs/README.md` has no `## Sources` → add it from
-   `${CLAUDE_PLUGIN_ROOT}/templates/context/designs/README.md` first.
+   `<kit>/templates/context/designs/README.md` first.
 6. `context/ui/tokens.md` still has placeholders → `/pantoo:start-project` (its design phase maps
    `DESIGN.md`).
 7. Otherwise → **screen** or **review**, whichever the developer is doing.

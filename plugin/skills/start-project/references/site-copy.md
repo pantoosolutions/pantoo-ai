@@ -4,7 +4,7 @@ UI projects only. It records how each language is written, so builds and proofre
 something to check against. Without it, a translation keeps the source language's phrasing and
 regional spellings and terms drift between pages.
 
-When the file is missing, copy `${CLAUDE_PLUGIN_ROOT}/templates/context/copy.md` and replace
+When the file is missing, copy `<kit>/templates/context/copy.md` and replace
 `{{PROJECT_NAME}}` if present.
 
 First ask which languages the product shows, and which one the text is written in first. Then, for
