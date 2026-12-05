@@ -13,8 +13,9 @@ Scripts also emulate real viewports; Chrome's `resize_window` reports success an
 
 ## Setup
 
-1. Dev dependency, one browser: `npm install -D @playwright/test && npx playwright install chromium`.
-   Add it to the approved dependencies in `context/standards.md`.
+1. A dependency is Ask first (`context/constitution.md` → Boundaries). Once agreed, one browser:
+   `npm install -D @playwright/test && npx playwright install chromium`, and a line in
+   `context/standards.md` → Dependencies.
 2. `playwright.config.ts` at the root:
    - `reporter: "line"`, `screenshot: "only-on-failure"`, `trace: "retain-on-failure"`,
      `outputDir: "./e2e/.results"`.
@@ -31,7 +32,8 @@ Scripts also emulate real viewports; Chrome's `resize_window` reports success an
    - **Refuse any non-local host** before using a secret key (hostname `127.0.0.1` or `localhost`).
 4. `.gitignore`: `/e2e/.auth/`, `/e2e/.results/`, `/e2e/scratch/`, `/playwright-report/`.
 5. `package.json`: `"e2e": "playwright test"`. Document any `E2E_*` variable in `.env.example`.
-6. `AGENTS.md` → Commands: `npm run e2e` (one screen: `--project=phone-landscape`); throwaway
+6. The constitution → Testing → End to end gets the tool, path and `npm run e2e` (one screen:
+   `--project=phone-landscape`): amend it as `/pantoo:write-constitution` step 4 does. Throwaway
    checks go in `e2e/scratch/`, ignored by git.
 7. Write one real spec now, to prove the setup works.
 

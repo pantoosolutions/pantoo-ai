@@ -1,7 +1,7 @@
 ---
 name: verify-feature
-description: Runs the real app against a slice's acceptance criteria and reports each one as met, missing, not live or blocked, with the evidence, in context/reviews/. Never edits code. Use after build-feature, before marking a slice done.
-argument-hint: "[slice number or name]"
+description: Runs the real app against a feature's acceptance criteria, business rules, abuse cases and phase checkpoints and reports each as met, missing, not live or blocked, with the evidence, in context/reviews/. Never edits code. Use after build-feature, before marking a slice done.
+argument-hint: "[NNN | slice number or name]"
 ---
 
 Recommended: Sonnet · medium.
@@ -10,12 +10,19 @@ Green tests and code that "should work" are not evidence. Pass only what you wat
 
 ## 1. Load the contract
 
-- Slice: the argument, else the roadmap's **Now**. From its spec read `## Requirements` (the
-  `AC-n` list) and the surfaces in `## Design` (routes, screens, tables, commands). Each AC is a
-  behaviour to exercise; each surface must exist. Add one check per Value sourcing row that varies
-  the input most likely to break it (timezone, locale, currency, tenant). An AC that stops an
-  abuse case is exercised as the abuse itself: the other user's ID, the replayed request, the two
+- The argument, else the roadmap's **Now** (a slice number → its roadmap Spec link). From the
+  feature folder: `spec.md` → each `AC-n` under each `US-n`, each `BR-n`, each abuse case and each
+  NFR you can watch; `plan.md` → Surface implementation (routes, screens, commands). Each item is
+  a behaviour to exercise; each surface must exist. Add one check per `plan.md` Value sourcing row
+  that varies the input most likely to break it (timezone, locale, currency, tenant). An abuse
+  case is exercised as the abuse itself: the other user's ID, the replayed request, the two
   requests at once.
+- **Checkpoints:** every Checkpoint in `tasks.md`, a `CP-n` row each, run together end to end on
+  one running app and across phases: a later phase's flow over the data an earlier one created.
+- The latest `context/reviews/<YYYY-MM-DD>-<NNN>-tests.md` → what's owed to `verify-feature`:
+  each item an extra row.
+- An older single-file spec (`specs/NNN-name.md`): the `AC-n` list in `## Requirements`, the
+  surfaces and Value sourcing in `## Design`.
 - No spec: from `git diff` against the base branch and the slice's Notes, write two to five
   behaviours a person could watch, and say they're inferred.
 - A behaviour-preserving change (refactor, rename, dedupe; the spec or the developer says nothing
@@ -27,8 +34,8 @@ Green tests and code that "should work" are not evidence. Pass only what you wat
 
 ## 2. Run the app
 
-Use the project's own commands: `AGENTS.md` → Commands, then `package.json` scripts, `Makefile`,
-`docker-compose`. In a monorepo, run the affected app. Can't tell how, or it needs seed data or
+Use the project's own commands: `context/constitution.md` → Commands, then `package.json`
+scripts, `Makefile`, `docker-compose`. In a monorepo, run the affected app. Can't tell how, or it needs seed data or
 credentials you don't have → ask.
 
 First, through the `verifier` agent: the project's build and its full test suite. Then every name
@@ -40,9 +47,9 @@ Start it in the background, then for each behaviour:
 - **UI:** a Playwright script that drives the flow and prints what it found as text, run through
   the `verifier` agent. Take one targeted screenshot only to judge something visual. Scripts go in
   the project's e2e folder if it has one, otherwise outside the repo. Playwright missing → ask
-  before adding it; it's a dependency (`standards.md`). Once agreed, set it up with
+  before adding it (a dependency is Ask first); once agreed, set it up with
   [references/browser-checks.md](references/browser-checks.md).
-- **Mobile screen:** the e2e tool `standards.md` → Testing names (Maestro, Detox, XCUITest,
+- **Mobile screen:** the e2e tool the constitution → Testing names (Maestro, Detox, XCUITest,
   Espresso) on a simulator or emulator, through the `verifier` agent; Playwright only for the
   project's web build. None named → ask before adding one, as for Playwright.
 - **Automation:** for each workflow or agent the change touches, run every case in
@@ -61,7 +68,7 @@ The change adds or edits text users read → proofread those strings, following
 [../review-change/references/proofread.md](../review-change/references/proofread.md). A finding
 changes an AC's verdict only when the AC is about that text.
 
-## 3. Verdict per AC and surface
+## 3. Verdict per row and surface
 
 - **met**: passed, and you can cite its ledger line.
 - **missing**: specced but never built (no route, no file).
@@ -69,10 +76,10 @@ changes an AC's verdict only when the AC is about that text.
 - **blocked**: couldn't be exercised (no credentials, the app won't start). Say what's needed.
 
 No ledger line → not met. The app never started → every item is blocked and the verdict is
-BLOCKED. PASS needs every AC met, every surface present, and the build and full suite run;
+BLOCKED. PASS needs every row met, every surface present, and the build and full suite run;
 anything missing or not live is FAIL, and a check not run goes under Failing or owed.
 
-- A test this slice added counts as evidence only after you've read it: it asserts the AC itself,
+- A test this slice added counts as evidence only after you've read it: it asserts the spec item itself,
   and a missing value or a skipped element fails it (no `?? 0` default, no silent skip). Otherwise
   exercise the behaviour directly.
 - Every count, name and value in the Evidence column is copied from ledger output, never restated
@@ -81,34 +88,23 @@ anything missing or not live is FAIL, and a check not run goes under Failing or 
 ## 4. Report
 
 Stop every process you started. Change no code and no tests. Write
-`context/reviews/<YYYY-MM-DD>-<NN>-verify.md`:
+`context/reviews/<YYYY-MM-DD>-<NNN>-verify.md` (an older spec or none: the slice number), in
+the shape of [references/report.md](references/report.md).
 
-```markdown
-# Verify: slice NN <name> · <PASS | FAIL | BLOCKED>
+With a feature folder:
 
-<date> · branch `<branch>` at `<sha>` · spec NNN · ran via `<command or URL>`
-
-| AC | Verdict | Evidence |
-| --- | --- | --- |
-| AC-1 | met | `POST /api/orders` → 201, body.status "pending" |
-
-## Failing or owed
-- AC-n: what went wrong, with the exact error → diagnose-problem | build-feature
-
-## Copy
-- `path:line` "<string>": what's wrong → rewrite (proofread by <model>; leave out when no text changed)
-
-## Fragile but passing
-- <slow response, console warning, missing empty state>; review-change reads this
-```
+- PASS or FAIL → a Task log line in `tasks.md`: `YYYY-MM-DD · verify <PASS|FAIL> · <report file>`.
+- Missing → `build-feature` only builds open tasks: set the task that covers the item back to
+  `doing`, with a Rejection log line quoting it, and `Now` in the header. No task covers it →
+  `/pantoo:plan-feature NNN` first.
 
 PASS, and verify is the tier's last step (Alpha) → offer to mark the slice `done` and move **Now**
 and **Next**. At Beta and GA the tier's next step follows: `check-drift`, then for GA
 `review-change` and `write-docs`.
 
 ```
-Verify slice NN: <PASS, N of N criteria met | FAIL, M of N failed | BLOCKED: what's needed>.
-Next: <PASS at Alpha: mark done | PASS at Beta or GA: /clear, then /pantoo:check-drift NNN | FAIL: /pantoo:diagnose-problem <first failure> | missing: /pantoo:build-feature NN>.
+Verify feature NNN: <PASS, N of N rows met | FAIL, M of N failed | BLOCKED: what's needed>.
+Next: <PASS below Beta: mark done | PASS at Beta or GA: /clear, then /pantoo:check-drift NNN | FAIL: /pantoo:diagnose-problem <first failure> | missing: /pantoo:build-feature NNN, or /pantoo:plan-feature NNN when no task covers it>.
 Heads-up: <only if real>
 File: context/reviews/<file>
 ```
