@@ -87,13 +87,14 @@ finished phase is the place to stop: `/clear`, then `/pantoo:build-feature NNN` 
 All tasks accepted:
 
 - **Prototype:** offer to mark the slice `done` in the roadmap, moving **Now** and **Next**.
+- **Alpha:** the slice stays `doing`; `verify-feature` is next.
 - **Beta or GA:** the slice stays `doing`; the test gate is next.
 - A UI feature that added a component → suggest `/pantoo:capture-ui`.
 - Adjacent problems noticed along the way go in the summary, not the diff.
 
 ```
 Built feature NNN <name>: <n> tasks accepted, <what works now in one line>.
-Next: /clear, then <Prototype: /pantoo:build-feature <next> | /pantoo:write-tests NNN>.
+Next: /clear, then <Prototype: /pantoo:build-feature <next> | Alpha: /pantoo:verify-feature NNN | Beta or GA: /pantoo:write-tests NNN>.
 Heads-up: <only if real: a failing check, a rejected task, a spec update pending>
 Files: context/specs/NNN-slug/tasks.md, context/roadmap.md
 ```

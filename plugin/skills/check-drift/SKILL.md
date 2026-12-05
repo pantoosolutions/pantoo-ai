@@ -96,9 +96,12 @@ At Beta or GA with open findings, the slice can't be marked `done`. Offer a comm
 
 Order the routes: spec updates first, then plan amendments, then fix tasks and reverts.
 
+No open findings: at GA, `review-change` is next. At Beta this is the last step: with a passing
+verify report, offer to mark the slice `done` and move **Now** and **Next**.
+
 ```
 Drift in feature NNN <name>: <n findings (c code wrong, s spec incomplete, p plan gap, t task wrong) | none>.
-Next: /clear, then <the first route: /pantoo:write-spec NNN | /pantoo:plan-feature NNN | /pantoo:build-feature NNN | none: the tier's next step>.
+Next: /clear, then <the first route: /pantoo:write-spec NNN | /pantoo:plan-feature NNN | /pantoo:build-feature NNN | none, at GA: /pantoo:review-change NN | none, below GA: mark the slice done>.
 Heads-up: <only if real: a crossed Never; a revert waiting for a yes; findings still open from an earlier check>
 File: context/specs/NNN-slug/tasks.md
 ```

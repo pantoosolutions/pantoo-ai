@@ -12,8 +12,8 @@
 **Next:** {{NEXT_SLICE}}
 
 > 🧭 GUIDANCE: Tiers are cumulative. Prototype = it runs. Alpha = + verify against the spec.
-> Beta = + tests. GA = + fresh-model review and docs. Suggested per project or slice, never
-> enforced.
+> Beta = + tests and a drift check. GA = + fresh-model review, docs and the process record.
+> Suggested per project or slice, never enforced.
 
 ## Principle
 

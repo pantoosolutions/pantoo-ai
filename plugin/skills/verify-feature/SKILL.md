@@ -103,12 +103,12 @@ Stop every process you started. Change no code and no tests. Write
 ```
 
 PASS, and verify is the tier's last step (Alpha) → offer to mark the slice `done` and move **Now**
-and **Next**. At Beta and GA the tier's next step follows: `write-tests`, then for GA
+and **Next**. At Beta and GA the tier's next step follows: `check-drift`, then for GA
 `review-change` and `write-docs`.
 
 ```
 Verify slice NN: <PASS, N of N criteria met | FAIL, M of N failed | BLOCKED: what's needed>.
-Next: <PASS at Alpha: mark done | PASS at Beta or GA: /clear, then /pantoo:write-tests NN | FAIL: /pantoo:diagnose-problem <first failure> | missing: /pantoo:build-feature NN>.
+Next: <PASS at Alpha: mark done | PASS at Beta or GA: /clear, then /pantoo:check-drift NNN | FAIL: /pantoo:diagnose-problem <first failure> | missing: /pantoo:build-feature NN>.
 Heads-up: <only if real>
 File: context/reviews/<file>
 ```
