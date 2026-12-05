@@ -83,7 +83,7 @@ It also migrates other agents' instruction files (Cursor, Copilot, Windsurf, Cli
 | 5 | `/pantoo:review-change` | A fresh-model review against the spec, standards, security rules and UI registry |
 | 6 | `/pantoo:write-tests` | Tests traced to the spec, with the framework recorded in `context/standards.md` |
 | 7 | `/pantoo:write-docs` | PR description, changelog, release notes or postmortem, from the real diff |
-| 8 | `/pantoo:sync-context` | Brings the roadmap, `AGENTS.md` and known issues in line with what shipped |
+| 8 | `/pantoo:sync-context` | Brings the roadmap, known issues and env vars in line with what shipped |
 
 Alongside the loop:
 
