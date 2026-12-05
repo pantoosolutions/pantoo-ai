@@ -568,3 +568,38 @@ test('a hold that can\'t be honoured is refused, and nothing is written', () => 
   assert.throws(() => setHolds({ hold: ['impeccable', 'taste'] }, ctx), /no version this kit knows/);
   assert.equal(fs.readFileSync(prof.configFile, 'utf8'), before);
 });
+
+test('update leaves a v2 project byte for byte and says start-project migrates it', () => {
+  const dir = repo();
+  const prof = profile(tmp());
+  install({ prof, scope: 'user', dir, options: [], packs: [], run: fake() });
+  const files = {
+    '.pantoo.json': JSON.stringify({ layout: 2, name: 'demo', kind: 'backend', ui: false }),
+    'AGENTS.md': '# demo\n\nteam rules\n',
+    'CLAUDE.md': '@AGENTS.md\n',
+    'context/roadmap.md': '# Roadmap\n',
+    'context/standards.md': '# Standards\n',
+    'context/specs/001-login.md': '# Login\n',
+  };
+  for (const [rel, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), text);
+  }
+  const snapshot = () => fs.readdirSync(dir, { recursive: true })
+    .filter((rel) => !rel.startsWith('.git') && fs.statSync(path.join(dir, rel)).isFile())
+    .sort().map((rel) => `${rel}\n${fs.readFileSync(path.join(dir, rel), 'utf8')}`);
+  const before = snapshot();
+  const results = update({ prof, dir, run: fake() });
+  assert.deepEqual(snapshot(), before);
+  const layout = results.find((r) => r.what === 'context layout');
+  assert.equal(layout.status, 'unchanged');
+  assert.match(layout.note, /v2, left as is; \/pantoo:start-project migrates it to v3/);
+});
+
+test('update on a layout 3 project adds no layout row', () => {
+  const dir = repo();
+  const prof = profile(tmp());
+  install({ prof, scope: 'user', dir, options: [], packs: [], run: fake() });
+  fs.writeFileSync(path.join(dir, '.pantoo.json'), JSON.stringify({ layout: 3, name: 'demo' }));
+  assert.ok(!update({ prof, dir, run: fake() }).some((r) => r.what === 'context layout'));
+});

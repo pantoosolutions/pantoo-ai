@@ -5,7 +5,7 @@ import { kitRoot } from './paths.js';
 import { unmergeSettings } from './settings.js';
 import { OPTIONS, PLUGIN, applyKit, claude, clearSaved, configureGuard, loadSaved, saveSaved, syncTools, installUnlessHeld, target } from './install.js';
 import { MACHINE_HEADER, MACHINE_RULE } from './machine.js';
-import { PROJECT_FILE, hideCompanions } from './scaffold.js';
+import { MANIFEST, PROJECT_FILE, hideCompanions } from './scaffold.js';
 import { parsePlugins, staleProjects } from './project-plugins.js';
 import { COMPANIONS, THIRD_PARTY, TOOLS, defaultRun, heldRow, installCompanions, installedRefs, readHolds, removeTool, skillState, skillsRoot } from './third-party.js';
 
@@ -64,6 +64,10 @@ export function update({ prof, dir, force, run = defaultRun }) {
     const stale = companions.filter((n) => refs[n] !== pin || !fs.existsSync(path.join(root, n))
       || (COMPANIONS.includes(n) && skillState('ui-ux-pro-max', { name: n, root }).state === 'older'));
     results.push(...(stale.length ? installCompanions(stale, { dir, prof, run }) : [{ what: 'companions', status: 'up to date' }]));
+  }
+  // update never writes context/ or the instruction files, so an older layout keeps working.
+  if (project.layout && project.layout < MANIFEST.layout) {
+    results.push({ what: 'context layout', status: 'unchanged', note: `v${project.layout}, left as is; /pantoo:start-project migrates it to v${MANIFEST.layout}` });
   }
   return results;
 }

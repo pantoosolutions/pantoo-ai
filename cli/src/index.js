@@ -9,14 +9,14 @@ import { profile } from './paths.js';
 import { plain } from './secrets.js';
 import { VERSION, selfUpdate } from './self-update.js';
 import { SOURCES, addSource } from './sources.js';
-import { KINDS, PROJECT_FILE, detect, hideCompanions, scaffold } from './scaffold.js';
+import { KINDS, MANIFEST, PROJECT_FILE, detect, hideCompanions, scaffold } from './scaffold.js';
 import { COMPANIONS, THIRD_PARTY, defaultRun, designMissing, installCompanions, setHolds } from './third-party.js';
 import { checkUpstream } from './upstream.js';
 
 const HELP = `pantoo-ai <command>   (--version prints the version)
 
   init      install the kit: plugin, rules, settings, commit guard, design pack
-  new       scaffold context v2 in this folder (never overwrites) and install its design companions
+  new       scaffold context layout 3 in this folder (never overwrites) and install its design companions
   add       add one piece later: pantoo-ai add <name>
   update    replay the saved choices and move third-party pins
   remove    undo init for a scope, from the saved record
@@ -142,7 +142,10 @@ async function runNew(values, run) {
   const dir = path.resolve(values.dir ?? '.');
   const found = detect(dir);
   if (found.project) {
-    console.log(`Already set up (${PROJECT_FILE}, layout ${found.project.layout}). Run /pantoo:start-project in Claude Code.`);
+    const layout = found.project.layout;
+    console.log(layout < MANIFEST.layout
+      ? `Already set up (${PROJECT_FILE}, layout ${layout}). /pantoo:start-project migrates it to layout ${MANIFEST.layout}; nothing changes until then.`
+      : `Already set up (${PROJECT_FILE}, layout ${layout}). Run /pantoo:start-project in Claude Code.`);
     return;
   }
   if (values.kind && !KINDS[values.kind]) throw new Error(`--kind must be one of: ${Object.keys(KINDS).join(', ')}`);
